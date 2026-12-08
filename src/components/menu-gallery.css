@@ -1,0 +1,507 @@
+/* "Your next usual": the Coffee Gallery. The café's six cups stand on two wall shelves, drawn on a 1672 x 941 stage.
+   On a wide screen everything is measured in --u (one pixel of that stage), so the whole gallery scales as one.
+   Below 900px the stage opens into a normal page: heading and filters above, the shelves as rows of drinks.
+   The cups never move sideways or skew; reveal and hover use separate layers so they cannot fight. */
+.mg {
+  position: relative;
+  background: #f3d9b6;
+  color: #570e22;
+}
+.mg-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mg-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.mg-frame {
+  --u: calc(100cqw / 1672);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ---- Heading, caption, filters ---- */
+.mg-title {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  text-wrap: nowrap;
+}
+.mg-title span {
+  display: block;
+}
+.mg-sub {
+  font-weight: 500;
+}
+.mg-filters {
+  display: flex;
+}
+.mg-pill {
+  border: 1.5px solid rgb(87 14 34 / 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #570e22;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 160ms var(--ease);
+}
+.mg-pill[aria-pressed='true'] {
+  border-color: #570e22;
+  background: #570e22;
+  color: #fff0d7;
+}
+.mg-pill:active {
+  transform: scale(0.97);
+}
+.mg-pill:focus-visible,
+.mg-full:focus-visible,
+.mg-plus:focus-visible,
+.mg-namebtn:focus-visible {
+  outline: 3px solid #b8531c;
+  outline-offset: 3px;
+}
+
+/* ---- Shelves and drinks ---- */
+.mg-board {
+  position: relative;
+}
+.mg-wood,
+.mg-wallshadow {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+/* The shelf photograph has a transparent margin: its opaque part is 2006 x 80 of a 2172 x 724 canvas, so the board is
+   sized to that part and the picture is offset to match. Never stretched. */
+.mg-wood {
+  left: -4.138%;
+  top: -388.75%;
+  width: 108.275%;
+  height: auto;
+}
+.mg-wallshadow {
+  left: -2%;
+  top: 35%;
+  width: 104%;
+  height: 130%;
+}
+.mg-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mg-item {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+.mg-cup {
+  position: relative;
+  display: block;
+  height: var(--ch);
+  width: calc(var(--ch) * var(--r));
+}
+.mg-cup img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  user-select: none;
+}
+.mg-lift {
+  display: block;
+  transform-origin: 50% 100%;
+  transition: transform 320ms var(--ease);
+}
+.mg-contact {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: -1;
+  width: calc(var(--ch) * var(--r) * 1.02);
+  height: 0.16em;
+  font-size: calc(var(--ch) * 0.46);
+  translate: -50% 52%;
+  background: url('/assets/nukkad-coffee-gallery/cup-contact-shadow.svg') center / 100% 100% no-repeat;
+  transition:
+    opacity 320ms var(--ease),
+    scale 320ms var(--ease);
+  pointer-events: none;
+}
+.mg-name {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.mg-namebtn {
+  display: block;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mg-price {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.mg-plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #570e22;
+  color: #fff0d7;
+  cursor: pointer;
+  transition:
+    rotate 240ms var(--ease),
+    transform 160ms var(--ease);
+}
+.mg-plus[data-added] {
+  background: #2f6b3b;
+}
+.mg-plus:active {
+  transform: scale(0.94);
+}
+.mg-plus-icon {
+  width: 52%;
+  height: 52%;
+}
+.mg-full {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  border: 0;
+  border-radius: 999px;
+  background: #570e22;
+  color: #fff0d7;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
+}
+.mg-full:active {
+  transform: scale(0.97);
+}
+
+/* ---- Motion: a one-time stagger when it comes into view; hover and focus lift the cup a little ---- */
+.mg-stand {
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 550ms var(--ease) calc(var(--i) * 60ms),
+    translate 550ms var(--ease) calc(var(--i) * 60ms);
+}
+.mg[data-in] .mg-stand {
+  opacity: 1;
+  translate: 0 0;
+}
+.mg-info {
+  transition: opacity 200ms ease;
+}
+/* A drink that is not offered for the chosen filter fades out first (150ms), then its place is simply empty. */
+.mg-item[data-off] .mg-stand,
+.mg-item[data-off] .mg-info {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease,
+    visibility 0s linear 150ms;
+}
+.mg-item:has(:focus-visible) .mg-lift {
+  transform: translateY(-8px) rotate(1deg);
+}
+.mg-item:has(:focus-visible) .mg-contact {
+  opacity: 0.75;
+  scale: 0.94;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mg-item:hover .mg-lift {
+    transform: translateY(-8px) rotate(1deg);
+  }
+  .mg-item:hover .mg-contact {
+    opacity: 0.75;
+    scale: 0.94;
+  }
+  .mg-item:hover .mg-plus:not([data-added]) {
+    rotate: 45deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mg-stand {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .mg-lift,
+  .mg-contact,
+  .mg-plus {
+    transition: none;
+  }
+  .mg-item:hover .mg-lift,
+  .mg-item:has(:focus-visible) .mg-lift {
+    transform: none;
+  }
+  .mg-item:hover .mg-plus:not([data-added]) {
+    rotate: none;
+  }
+}
+
+/* ---- Wide: the stage ---- */
+@media (min-width: 901px) {
+  .mg-stage {
+    aspect-ratio: 1672 / 941;
+    container-type: inline-size;
+  }
+  .mg-frame {
+    position: absolute;
+    inset: 0;
+  }
+  .mg-frame > * {
+    position: absolute;
+  }
+  .mg-title {
+    left: calc(var(--u) * 30);
+    top: calc(var(--u) * 106);
+    font-size: calc(var(--u) * 131);
+    line-height: 0.83;
+  }
+  .mg-sub {
+    left: calc(var(--u) * 60);
+    top: calc(var(--u) * 336);
+    width: calc(var(--u) * 430);
+    font-size: calc(var(--u) * 31);
+    line-height: 1.17;
+  }
+  .mg-filters {
+    right: calc(var(--u) * 37);
+    top: calc(var(--u) * 24);
+    gap: calc(var(--u) * 16);
+  }
+  .mg-pill {
+    min-width: calc(var(--u) * 108);
+    min-height: max(44px, calc(var(--u) * 50));
+    padding: 0 calc(var(--u) * 24);
+    font-size: max(15px, calc(var(--u) * 24));
+  }
+
+  .mg-shelf-top {
+    --stand: 39;
+    --gap: 6;
+    left: calc(var(--u) * 485);
+    top: calc(var(--u) * 327);
+    width: calc(var(--u) * 1027);
+  }
+  .mg-shelf-low {
+    --stand: 42;
+    --gap: 12;
+    left: calc(var(--u) * 186);
+    top: calc(var(--u) * 713);
+    width: calc(var(--u) * 1132);
+  }
+  .mg-board {
+    aspect-ratio: 2006 / 80;
+  }
+  .mg-items {
+    display: grid;
+    grid-template-columns: repeat(3, calc(var(--u) * 186));
+    margin-top: calc(var(--u) * var(--gap));
+  }
+  .mg-shelf-top .mg-items {
+    column-gap: calc(var(--u) * 124);
+    padding-left: calc(var(--u) * 125);
+  }
+  .mg-shelf-low .mg-items {
+    column-gap: calc(var(--u) * 149);
+    padding-left: calc(var(--u) * 191);
+  }
+  .mg-item {
+    --ch: calc(var(--h) * var(--u));
+  }
+  .mg-shelf-low .mg-row {
+    width: calc(var(--u) * 172);
+  }
+  /* The cup is centred 85px over the left edge of its label and its base is on the shelf's top surface. */
+  .mg-stand {
+    position: absolute;
+    left: calc(var(--u) * -65);
+    bottom: calc(100% + var(--u) * var(--stand));
+    display: flex;
+    justify-content: center;
+    width: calc(var(--u) * 300);
+  }
+  .mg-lift {
+    position: relative;
+  }
+  .mg-seg {
+    display: none;
+  }
+  .mg-name {
+    max-width: calc(var(--u) * 190);
+    font-size: calc(var(--u) * 31);
+  }
+  .mg-row {
+    width: calc(var(--u) * 186);
+    margin-top: calc(var(--u) * 2);
+  }
+  .mg-price {
+    font-size: calc(var(--u) * 31);
+  }
+  .mg-plus {
+    width: max(24px, calc(var(--u) * 38));
+    height: max(24px, calc(var(--u) * 38));
+  }
+  .mg-full {
+    left: calc(var(--u) * 1363);
+    top: calc(var(--u) * 833);
+    width: calc(var(--u) * 282);
+    height: calc(var(--u) * 68);
+    font-size: max(14px, calc(var(--u) * 27));
+  }
+  .mg-full-icon {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+/* ---- Narrow: heading and filters first, then the drinks in rows, each row on its own length of shelf ---- */
+@media (max-width: 900px) {
+  .mg-frame {
+    --k: 0.62px;
+    padding: 96px 20px 56px;
+  }
+  .mg-title {
+    font-size: clamp(54px, 14.5vw, 104px);
+    line-height: 0.86;
+    text-wrap: balance;
+  }
+  .mg-sub {
+    margin-top: 14px;
+    max-width: 22em;
+    font-size: clamp(18px, 2.4vw, 22px);
+    line-height: 1.25;
+  }
+  .mg-filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 30px;
+  }
+  .mg-pill {
+    min-width: 76px;
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 17px;
+  }
+  .mg-board {
+    display: none;
+  }
+  .mg-shelf + .mg-shelf {
+    margin-top: 4px;
+  }
+  .mg-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0;
+  }
+  .mg-item {
+    --ch: calc(var(--h) * var(--k));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 22px;
+  }
+  .mg-item[data-off] {
+    display: none;
+  }
+  .mg-stand {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: calc(243 * var(--k));
+  }
+  .mg-contact {
+    bottom: 0;
+  }
+  /* A length of the shelf under each row of drinks. */
+  .mg-seg {
+    display: block;
+    width: 100%;
+    height: 18px;
+    margin-top: -3px;
+    background: url('/assets/nukkad-coffee-gallery/gallery-shelf.webp') 50% -70px / auto 163px no-repeat;
+    filter: drop-shadow(0 7px 5px rgb(80 33 12 / 0.2));
+  }
+  .mg-info {
+    width: 100%;
+    max-width: 190px;
+    padding: 12px 10px 4px;
+  }
+  .mg-name {
+    min-height: 2em;
+    font-size: 19px;
+  }
+  .mg-row {
+    margin-top: 6px;
+    gap: 8px;
+  }
+  .mg-price {
+    font-size: 19px;
+  }
+  .mg-plus {
+    width: 40px;
+    height: 40px;
+  }
+  .mg-full {
+    width: 100%;
+    max-width: 320px;
+    min-height: 56px;
+    margin: 34px auto 0;
+    font-size: 18px;
+  }
+  .mg-full-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .mg-frame {
+    display: flow-root;
+  }
+  .mg-full {
+    display: flex;
+  }
+}
+@media (max-width: 600px) {
+  .mg-frame {
+    --k: 0.5px;
+    padding-inline: 14px;
+  }
+  .mg-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mg-name {
+    font-size: 17px;
+  }
+  .mg-price {
+    font-size: 17px;
+  }
+}

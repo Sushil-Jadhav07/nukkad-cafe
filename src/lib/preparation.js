@@ -106,39 +106,37 @@ export function sourceGlass(box) {
 
 /* ---------- The move into the next section ---------- */
 
-/** Everything that happens over the handoff scroll, from its local progress 0..1. */
+/** The first moments of the handoff, from its local progress 0..1: the words go and the carried glass takes over. */
 export function handoffState(t) {
-  return {
-    words: 1 - ramp(t, 0, 0.12),
-    rise: ramp(t, 0.12, 0.32),
-    drift: ramp(t, 0.32, 0.5),
-    // The carried glass fades in exactly over the filmed one (same place and size, sharper) before the cream starts to
-    // rise, and stays in front of the cream, so the glass never disappears. It is lifted and carried only once the
-    // cream has covered the filmed glass.
-    reveal: ramp(t, 0, 0.12),
-    travel: ramp(t, 0.32, 0.93),
-    ripple: ramp(t, 0.5, 0.9),
-    shadow: ramp(t, 0.75, 1),
-    copy: ramp(t, 0.82, 1),
-  }
+  return { words: 1 - ramp(t, 0, 0.12), reveal: ramp(t, 0, 0.12) }
 }
 
 /**
- * Top of the cream wipe, measured from the top of the stage. At the end of `rise` its curved
- * edge is above the filmed glass everywhere across it.
+ * The next section slides up over the pinned film like a sheet. `top` is where its top edge is on the screen,
+ * `glassTop` where the filmed glass starts, `height` the screen height. The glass leaves the film only once the sheet
+ * has risen to the top of it (so the filmed glass is covered and there is never a second one), and is at rest when the
+ * sheet is.
  */
-export function wipeTop({ rise, drift }, stageHeight, wipeHeight, glassTop) {
-  const covering = glassTop - settings.wipeDip * wipeHeight - 12
-  return lerp(stageHeight, covering, rise) - drift * stageHeight * 0.12
+export function sheetState(top, glassTop, height) {
+  const enter = clamp01(1 - top / Math.max(1, height))
+  const travel = glassTop > 0 ? clamp01(1 - top / glassTop) : 1
+  return {
+    enter,
+    travel,
+    ripple: ramp(enter, 0, 0.2),
+    copy: ramp(enter, 0.3, 0.8),
+    shadow: ramp(travel, 0.7, 1),
+  }
 }
 
 /** The glass between the filmed one (`from`) and its place in the next section (`to`). */
-export function glassPose(from, to, travel, { tilt, bow, lift = 0 }) {
+export function glassPose(from, to, travel, { tilt, bow, lift = 0, rest = 0 }) {
   const arc = Math.sin(Math.PI * travel)
   const width = lerp(from.width, to.width, travel)
   const height = lerp(from.height, to.height, travel)
   const centre = lerp(from.left + from.width / 2, to.left + to.width / 2, travel) + arc * bow
   // Picked up on the way: it rises a little at the middle of the carry and is set down at the end.
   const base = lerp(from.top + from.height, to.top + to.height, travel) - arc * lift
-  return { centre, base, width, height, tilt: arc * tilt }
+  // It swings a little on the way and is set down leaning `rest` degrees.
+  return { centre, base, width, height, tilt: arc * tilt + rest * travel }
 }

@@ -13,8 +13,8 @@ import {
   prepSettings,
   prepStages,
   prepWanted,
+  sheetState,
   sourceGlass,
-  wipeTop,
 } from '../../lib/preparation.js'
 import { settleScroll } from '../../lib/smoothScroll.js'
 import { clamp01 } from '../../lib/stages.js'
@@ -84,7 +84,7 @@ function ScrollPreparation({ narrow }) {
   const canvas = useRef(null)
   const words = useRef(null)
   const timeline = useRef(null)
-  const wipe = useRef(null)
+  
   const layer = useRef(null)
   const pin = useRef(null)
   const glass = useRef(null)
@@ -222,7 +222,6 @@ function ScrollPreparation({ narrow }) {
 
     const handoff = (t) => {
       const state = handoffState(t)
-      const sceneHeight = stage.current.offsetHeight
       const frameBox = media.current
       const box = prepBox(view.width, view.height, prepFrameCount - 1)
       const inFrame = sourceGlass(box)
@@ -232,22 +231,16 @@ function ScrollPreparation({ narrow }) {
       show(words.current, state.words)
       show(timeline.current, state.words)
 
-      const cream = wipe.current
-      if (state.rise <= 0) cream.style.visibility = 'hidden'
-      else {
-        const top = wipeTop(state, sceneHeight, cream.offsetHeight, from.top)
-        cream.style.visibility = 'visible'
-        cream.style.transform = `translate3d(${-(1 - state.rise) * 6}%, ${top}px, 0)`
-      }
-
       // Where the glass will rest, measured inside its own section so scrolling cannot move it.
       const home = ready.current.getBoundingClientRect()
       const spot = anchor.current.getBoundingClientRect()
       const to = { left: spot.left - home.left, top: spot.top - home.top, width: spot.width, height: spot.height }
+      // The next section is a sheet sliding up over the pinned film; everything after the glass leaving follows it.
+      const sheet = sheetState(home.top, from.top, stage.current.offsetHeight)
       const cup = glass.current
       if (state.reveal <= 0) cup.style.visibility = 'hidden'
       else {
-        const pose = glassPose(from, to, state.travel, { tilt: lengths.tilt, bow: view.width * 0.03, lift: view.height * 0.05 })
+        const pose = glassPose(from, to, sheet.travel, { tilt: lengths.tilt, bow: view.width * 0.03, lift: view.height * 0.05, rest: prepSettings.restTilt })
         cup.style.visibility = 'visible'
         cup.style.left = `${to.left}px`
         cup.style.top = `${to.top}px`
@@ -259,14 +252,15 @@ function ScrollPreparation({ narrow }) {
         cup.style.opacity = state.reveal
       }
 
-      ripple.current.style.opacity = state.ripple
-      ripple.current.style.transform = `translateY(${(state.ripple - 1) * 3}%) scale(${1.04 - state.ripple * 0.04})`
-      shadow.current.style.opacity = state.shadow
-      shadow.current.style.transform = `translate(-50%, 50%) scale(${0.6 + state.shadow * 0.4})`
+      ready.current.style.setProperty('--wave', `${(-sheet.enter * 420).toFixed(1)}px`)
+      ripple.current.style.opacity = sheet.ripple
+      ripple.current.style.transform = `translateY(${(sheet.ripple - 1) * 3}%) scale(${1.04 - sheet.ripple * 0.04})`
+      shadow.current.style.opacity = sheet.shadow
+      shadow.current.style.transform = `translate(-50%, 50%) scale(${0.6 + sheet.shadow * 0.4})`
       for (const element of [heading.current, panel.current]) {
-        element.style.opacity = state.copy
-        element.style.translate = `0 ${(1 - state.copy) * 28}px`
-        element.style.pointerEvents = state.copy < 0.6 ? 'none' : 'auto'
+        element.style.opacity = sheet.copy
+        element.style.translate = `0 ${(1 - sheet.copy) * 28}px`
+        element.style.pointerEvents = sheet.copy < 0.6 ? 'none' : 'auto'
       }
     }
 
@@ -346,7 +340,7 @@ function ScrollPreparation({ narrow }) {
     for (const element of [ready.current, heading.current, anchor.current]) moved.observe(element)
     // Frames load only near the section, and are given back when it is left behind.
     const visibility = new IntersectionObserver(
-      ([entry]) => {
+      (entries, _observer, entry = entries.at(-1)) => {
         near = entry.isIntersecting
         applied = ''
         if (!near) {
@@ -385,7 +379,7 @@ function ScrollPreparation({ narrow }) {
 
   return (
     // Plain native scrolling here: page smoothing leaves the wheel alone.
-    <div className="relative" data-native-scroll data-lenis-prevent onWheel={settleScroll}>
+    <div className="nk-cinema relative" data-native-scroll data-lenis-prevent onWheel={settleScroll}>
       <section
         id="prepare"
         ref={section}
@@ -428,14 +422,13 @@ function ScrollPreparation({ narrow }) {
             </div>
           )}
 
-          <div ref={wipe} className="nk-wipe" style={{ backgroundImage: `url(${prepAsset('cream-wipe.svg')})` }} data-testid="wipe" />
         </div>
       </section>
 
       <CreamRipple refs={{ ready, ripple, anchor, shadow, heading, panel }} />
 
       {/* The one glass that travels. Pinned over both sections, it comes to rest with the lower one. */}
-      <div ref={layer} className="nk-glass-layer" style={{ top: `${lengths.film}svh`, height: `${lengths.handoff + 100}svh` }} aria-hidden="true">
+      <div ref={layer} className="nk-glass-layer" style={{ top: `${lengths.film}svh`, height: `${lengths.handoff}svh` }} aria-hidden="true">
         <div ref={pin} className="sticky top-0 h-[100svh]">
           <img ref={glass} src={prepAsset('glass.webp')} alt="" className="nk-glass" style={{ visibility: 'hidden' }} data-testid="travel-glass" />
         </div>

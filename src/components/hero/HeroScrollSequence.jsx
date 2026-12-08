@@ -285,7 +285,7 @@ export default function HeroScrollSequence() {
     resizes.observe(frameBox)
     // Far down the page the opening stops loading and gives its decoded frames back.
     const visibility = new IntersectionObserver(
-      ([entry]) => {
+      (entries, _observer, entry = entries.at(-1)) => {
         onScreen = entry.isIntersecting
         if (onScreen) schedule()
         else {

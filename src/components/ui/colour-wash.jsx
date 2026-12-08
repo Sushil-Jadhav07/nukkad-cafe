@@ -121,7 +121,7 @@ export function ColourWash({
     const el = host.current
     const s = state.current
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries, _observer, entry = entries.at(-1)) => {
         s.offscreen = !entry.isIntersecting
         sync()
       },
@@ -180,7 +180,7 @@ export function ColourWash({
       then = performance.now()
       raf = requestAnimationFrame(tick)
     }
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries, _observer, entry = entries.at(-1)) => {
       visible = entry.isIntersecting
       wake()
     })

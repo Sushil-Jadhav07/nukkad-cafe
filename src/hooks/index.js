@@ -65,7 +65,7 @@ export function useInView(rootMargin = '0px', once = false) {
       observer.current?.disconnect()
       if (!node) return
       observer.current = new IntersectionObserver(
-        ([entry]) => {
+        (entries, _observer, entry = entries.at(-1)) => {
           setInView(entry.isIntersecting)
           if (once && entry.isIntersecting) observer.current.disconnect()
         },
@@ -99,7 +99,7 @@ export function useScrollFrame(ref, callback, enabled = true) {
       if (near && !frame) frame = requestAnimationFrame(run)
     }
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries, _observer, entry = entries.at(-1)) => {
         near = entry.isIntersecting
         if (!frame) frame = requestAnimationFrame(run)
       },

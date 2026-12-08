@@ -6,6 +6,7 @@ import {
   glassAt,
   glassPose,
   handoffState,
+  sheetState,
   prepBox,
   prepFrame,
   prepFrameCount,
@@ -16,7 +17,6 @@ import {
   prepStages,
   prepWanted,
   sourceGlass,
-  wipeTop,
 } from '../src/lib/preparation.js'
 
 const publicDir = fileURLToPath(new URL('../public/nukkad-preparation', import.meta.url))
@@ -69,7 +69,7 @@ describe('preparation frames', () => {
       assert.deepEqual(webpSize(`${folder}/${names[0]}`), [1440, 810])
       assert.deepEqual(webpSize(`${folder}/${names.at(-1)}`), [1440, 810])
     }
-    for (const name of ['glass.webp', 'cream-ripple.webp', 'cream-wipe.svg', 'contact-shadow.svg']) {
+    for (const name of ['glass.webp', 'cream-ripple.webp', 'contact-shadow.svg']) {
       assert.ok(readdirSync(publicDir).includes(name), name)
     }
   })
@@ -160,55 +160,53 @@ describe('framing', () => {
 describe('the glass moves into the next section', () => {
   const from = { left: 598, top: 356, width: 240, height: 424 }
   const to = { left: 700, top: 150, width: 300, height: 540 }
-  const style = { tilt: prepSettings.scroll.wide.tilt, bow: 40 }
+  const style = { tilt: prepSettings.scroll.wide.tilt, bow: 40, rest: prepSettings.restTilt }
 
-  it('holds the film while the words go, keeps the glass in place until the cream covers the filmed one, then moves it', () => {
-    assert.equal(handoffState(0).rise, 0)
-    assert.equal(handoffState(0.12).words, 0)
-    assert.equal(handoffState(0.5).words, 0)
-    for (let i = 0; i <= 1000; i += 1) {
-      const state = handoffState(i / 1000)
-      if (state.rise < 1) assert.equal(state.travel, 0, 'glass lifted before the cream covers the filmed one')
-      if (state.rise > 0) assert.equal(state.reveal, 1, 'carried glass not fully in place before the cream rises')
-    }
-    assert.equal(handoffState(0.32).rise, 1)
-  })
-
-  it('only ever advances, and ends with everything revealed', () => {
+  it('holds the film while the words go, and the carried glass takes over from the filmed one', () => {
+    assert.deepEqual(handoffState(0), { words: 1, reveal: 0 })
+    assert.deepEqual(handoffState(0.12), { words: 0, reveal: 1 })
     let previous = handoffState(0)
     for (let i = 1; i <= 1000; i += 1) {
       const state = handoffState(i / 1000)
-      for (const key of ['rise', 'reveal', 'travel', 'ripple', 'shadow', 'copy']) assert.ok(state[key] >= previous[key] - 1e-12, key)
-      assert.ok(state.words <= previous.words + 1e-12)
+      assert.ok(state.words <= previous.words + 1e-12 && state.reveal >= previous.reveal - 1e-12)
       previous = state
     }
-    assert.deepEqual([previous.travel, previous.ripple, previous.shadow, previous.copy], [1, 1, 1, 1])
   })
 
-  it('starts exactly on the filmed glass and ends exactly at its place, upright', () => {
+  it('lifts the glass only once the sheet has risen to the top of the filmed one, and rests it with the sheet', () => {
+    const screen = 900
+    const glassTop = 400
+    assert.equal(sheetState(screen, glassTop, screen).enter, 0)
+    assert.equal(sheetState(screen, glassTop, screen).ripple, 0)
+    let previous = sheetState(screen, glassTop, screen)
+    for (let top = screen; top >= -50; top -= 5) {
+      const state = sheetState(top, glassTop, screen)
+      if (top >= glassTop) assert.equal(state.travel, 0, 'glass lifted while the filmed one is still uncovered')
+      for (const key of ['enter', 'travel', 'ripple', 'copy', 'shadow']) assert.ok(state[key] >= previous[key] - 1e-12, key)
+      previous = state
+    }
+    assert.deepEqual(
+      (({ enter, travel, ripple, copy, shadow }) => [enter, travel, ripple, copy, shadow])(sheetState(0, glassTop, screen)),
+      [1, 1, 1, 1, 1],
+    )
+  })
+
+  it('starts exactly on the filmed glass and ends exactly at its place, leaning a little', () => {
     const start = glassPose(from, to, 0, style)
     assert.deepEqual([start.centre, start.base, start.width, start.height, start.tilt], [from.left + from.width / 2, from.top + from.height, from.width, from.height, 0])
     const end = glassPose(from, to, 1, style)
     assert.ok(Math.abs(end.centre - (to.left + to.width / 2)) < 1e-9 && Math.abs(end.base - (to.top + to.height)) < 1e-9)
-    assert.ok(Math.abs(end.tilt) < 1e-9 && end.width === to.width && end.height === to.height)
+    assert.ok(Math.abs(end.tilt - prepSettings.restTilt) < 1e-9 && end.width === to.width && end.height === to.height)
   })
 
-  it('tilts at most 3 degrees, never spins, and makes no sudden jump', () => {
+  it('tilts at most 7 degrees, never spins, and makes no sudden jump', () => {
     let previous = glassPose(from, to, 0, style)
     for (let i = 1; i <= 500; i += 1) {
       const pose = glassPose(from, to, i / 500, style)
-      assert.ok(Math.abs(pose.tilt) <= 3)
+      assert.ok(Math.abs(pose.tilt) <= 7)
       assert.ok(Math.abs(pose.centre - previous.centre) < 3 && Math.abs(pose.base - previous.base) < 3 && Math.abs(pose.width - previous.width) < 1)
       previous = pose
     }
     for (const mobile of [prepSettings.scroll.wide, prepSettings.scroll.narrow]) assert.ok(mobile.tilt <= 3)
-  })
-
-  it('has the cream edge above the filmed glass once it has risen, and below the screen before', () => {
-    const rest = { rise: 0, drift: 0 }
-    assert.equal(wipeTop(rest, 900, 1200, 400), 900)
-    const covering = wipeTop({ rise: 1, drift: 0 }, 900, 1200, 400)
-    assert.ok(covering < 400 - prepSettings.wipeDip * 1200, 'edge reaches the top of the glass')
-    assert.ok(covering + 1200 > 900, 'cream reaches the bottom of the screen')
   })
 })

@@ -326,7 +326,7 @@ export default function Lanyard() {
 
     // Runs only while the section is on screen and the tab is visible.
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries, _observer, entry = entries.at(-1)) => {
         inView = entry.isIntersecting
         if (inView) {
           kick()

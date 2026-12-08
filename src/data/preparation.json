@@ -1,11 +1,11 @@
 {
   "scroll": {
-    "wide": { "film": 380, "handoff": 180, "tilt": 2.5 },
-    "narrow": { "film": 300, "handoff": 150, "tilt": 1.5 }
+    "wide": { "film": 380, "handoff": 200, "tilt": 2.5 },
+    "narrow": { "film": 300, "handoff": 200, "tilt": 1.5 }
   },
   "sourceGlass": { "x": 0.4153, "y": 0.4395, "width": 0.1667, "height": 0.5235 },
+  "restTilt": 4,
   "bottomTrim": 0.015,
-  "wipeDip": 0.18,
   "cache": {
     "wide": { "capacity": 32, "concurrency": 8, "keepWithin": 160 },
     "narrow": { "capacity": 24, "concurrency": 6, "keepWithin": 160 }

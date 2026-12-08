@@ -921,19 +921,7 @@
     }
   }
 
-  /* The cream curve that covers the filmed glass, and the glass that is carried on */
-  .nk-wipe {
-    position: absolute;
-    top: 0;
-    left: -8%;
-    width: 116%;
-    height: 135%;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    visibility: hidden;
-    will-change: transform;
-    pointer-events: none;
-  }
+  /* The glass that is carried on into the next section */
   .nk-glass-layer {
     position: absolute;
     left: 0;
@@ -951,6 +939,27 @@
   }
 
   /* Cream Ripple */
+  /* In the film, the next section is a sheet that slides up over the pinned one. Its top edge is a soft flowing wave
+     (cut with a mask) that drifts sideways as the sheet rises, set with --wave from the scroll. */
+  .nk-cinema .nk-cream {
+    margin-top: -100svh;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V46C110 46 190 10 300 10S490 46 600 46 710 74 800 74 1090 46 1200 46V80Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V46C110 46 190 10 300 10S490 46 600 46 710 74 800 74 1090 46 1200 46V80Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+    -webkit-mask-size: 1200px 80px, 100% calc(100% - 79px);
+    mask-size: 1200px 80px, 100% calc(100% - 79px);
+    -webkit-mask-position: var(--wave, 0px) 0, 0 79px;
+    mask-position: var(--wave, 0px) 0, 0 79px;
+    -webkit-mask-repeat: repeat-x, no-repeat;
+    mask-repeat: repeat-x, no-repeat;
+  }
+  @media (max-width: 899px) {
+    .nk-cinema .nk-cream {
+      -webkit-mask-size: 800px 64px, 100% calc(100% - 63px);
+      mask-size: 800px 64px, 100% calc(100% - 63px);
+      -webkit-mask-position: var(--wave, 0px) 0, 0 63px;
+      mask-position: var(--wave, 0px) 0, 0 63px;
+    }
+  }
   .nk-cream {
     position: relative;
     overflow: hidden;

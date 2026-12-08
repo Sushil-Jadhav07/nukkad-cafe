@@ -10,7 +10,7 @@ export function revealOnce(node, { threshold = 0.18 } = {}) {
     return () => {}
   }
   const observer = new IntersectionObserver(
-    ([entry]) => {
+    (entries, _observer, entry = entries.at(-1)) => {
       if (!entry.isIntersecting) return
       node.dataset.in = ''
       observer.disconnect()
