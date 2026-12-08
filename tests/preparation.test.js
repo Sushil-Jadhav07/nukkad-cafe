@@ -60,11 +60,12 @@ describe('preparation frames', () => {
     assert.equal(prepFrameCount, offset)
   })
 
-  it('has every supplied frame on disk, 1440 x 810, and the glass assets', () => {
+  it('has exactly the frames that play on disk, 1440 x 810, and the glass assets', () => {
     for (const sequence of sequences) {
       const folder = `${publicDir}/sequences/${sequence.folder}`
       const names = readdirSync(folder).sort()
-      assert.deepEqual(names, Array.from({ length: 238 }, (_, i) => `${String(i + 1).padStart(4, '0')}.webp`))
+      // The repeated frames are skipped by the manifest and are no longer kept on disk.
+      assert.deepEqual(names, sequence.frames.map((frame) => `${String(frame).padStart(4, '0')}.webp`))
       assert.deepEqual(webpSize(`${folder}/${names[0]}`), [1440, 810])
       assert.deepEqual(webpSize(`${folder}/${names.at(-1)}`), [1440, 810])
     }

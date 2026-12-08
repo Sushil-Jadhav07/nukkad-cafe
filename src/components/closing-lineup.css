@@ -126,3 +126,27 @@
     animation: none !important;
   }
 }
+
+/* Footer links sit side by side with a short divider between them (none before the first). */
+.cl-foot-link {
+  position: relative;
+  padding-inline: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cl-foot-link:first-child {
+  padding-left: 0;
+}
+.cl-foot-link + .cl-foot-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 20px;
+  border-left: 1px solid rgb(251 240 220 / 0.6);
+  transform: translateY(-50%);
+}
+.cl-foot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

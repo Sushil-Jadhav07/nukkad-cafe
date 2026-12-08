@@ -1,8 +1,0 @@
-units("mm")
-body = revolve([(0,0),(27,0),(30,2),(41,92),(43,95),(41,97),(38,95),(28,7),(0,7)], segs=64)
-  | mat("cream", color=(0.96,0.91,0.80), roughness=0.55)
-  | smooth(35)
-sleeve = revolve([(33.4,30),(35.4,30),(40.2,68),(38.2,68)], segs=64)
-  | mat("burgundy", color=(0.29,0.04,0.07), roughness=0.8)
-coffee = cyl(36.6, 3, segs=64, at=(0,0,82))
-  | mat("coffee", color=(0.30,0.16,0.07), roughness=0.3)

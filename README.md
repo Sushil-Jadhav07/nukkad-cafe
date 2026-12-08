@@ -72,19 +72,6 @@ Scrolling is smoothed with Lenis (the opening film uses plain native scrolling),
 
 All prices are demo values.
 
-## 3D modelling tool (forma-3d)
-
-[forma](https://github.com/wrong-nebula/forma) is installed as a development tool, pinned to 0.4.5. It turns a short text file into a 3D model and a preview picture. The website does not import it.
-
-```bash
-npx forma-3d eval --scene --out models/cup.glb --render models/cup.png models/cup.forma
-npx forma-3d spec     # the modelling language
-```
-
-- `models/cup.forma` is an example takeaway cup.
-- forma is licensed GPL-3.0-or-later. Do not import it into `src/` or ship its code or WASM with the site without accepting that licence.
-- The GitHub documentation is newer than the 0.4.5 release, so some of it (for example `features()`) does not work here.
-
 ## Opening film
 
 Four frame sequences played as one on a single canvas, driven by scrolling both ways: coastline, street, entrance, interior. It ends on the last interior frame and scrolls away into the next section. No video or audio is played.
@@ -96,7 +83,7 @@ winget install Gyan.FFmpeg   # once; or set FFMPEG_DIR to a folder with ffmpeg
 npm run hero:frames          # HERO_ZIP_DIR if the archives are somewhere else
 ```
 
-The script extracts to `source-media/hero/`, checks every frame, and writes WebP at quality 82 to `public/nukkad/hero/` plus the manifest `src/data/hero-frames.json`.
+The script extracts to `source-media/hero/` (made on the fly, not kept in the repo), checks every frame, and writes WebP at quality 82 to `public/nukkad/hero/` plus the manifest `src/data/hero-frames.json`.
 
 | Sequence | Source frames | Played | Desktop 1440 x 810 | Phone 960 x 540 |
 | --- | --- | --- | --- | --- |
@@ -132,7 +119,7 @@ Faults inside the source images, which need new footage to fix:
 ## Cinematic frames
 
 - Five sequences of 238 frames (1440 x 810 WebP) in `public/nukkad-preparation/sequences/`: `01-ice`, `02-milk`, `03-espresso`, `04-serve`, `05-foam`. The last three are the FINISH step. About 74 MB in all. Copied unchanged from the Cream Ripple kit by `npm run prep:assets` (set `KIT_DIR` if the kit is elsewhere). That script also writes `src/data/preparation-frames.json`.
-- 46 frames per sequence (13, 18, 23 ... 238) are byte-for-byte repeats of the frame before and are skipped while playing, so 960 of 1190 play. They stay on disk and are listed as `repeats` in the manifest. Nothing else is trimmed.
+- 46 frames per sequence (13, 18, 23 ... 238) are byte-for-byte repeats of the frame before and are skipped while playing, so 960 of 1190 play. They are listed as `repeats` in the manifest and are not kept in `public/`. Nothing else is trimmed.
 - `src/data/preparation.json` holds the tunable numbers: scroll length of the film and of the handoff (`scroll`, in svh), glass tilt (max 3 degrees), where the filmed glass is in the last frame (`sourceGlass`), cache sizes, and where the glass stands across the picture while it is served.
 - One canvas, one sticky stage, native scrolling. `?prepdebug` in the address writes the current frame and handoff progress onto the section, for testing.
 - The glass that travels is `glass.webp`, an AI-made cutout, not an exact extraction from the footage. It is lined up exactly over the filmed glass (same place and size) and fades in over the first 12% of the handoff scroll, in front of the cream curve that then rises behind it, so the glass is on screen the whole time. Only after the cream has covered the filmed glass is the cutout lifted (it rises a little at the middle) and set down in the next section.
@@ -149,5 +136,6 @@ Faults inside the source images, which need new footage to fix:
 - A clear cup photo appears at the handoff only when it matches the order. Other lattes and iced drinks get a paper takeaway cup.
 - With reduced motion, nothing is pinned or autoplayed. The finished glass appears and the slider still works.
 #   n u k k a d - c a f e  
+ #   n u k k a d - c a f e  
  #   n u k k a d - c a f e  
  

@@ -1,0 +1,8 @@
+# Installed and built on the server (Vercel runs npm install and npm run build); never commit these.
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+.env
+.env.*

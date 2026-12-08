@@ -139,23 +139,31 @@ export default function Closing() {
           </button>
         </div>
 
-        <footer className="relative z-10 px-5 pt-6 pb-6 sm:px-10">
-          <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-6">
+        <footer className="relative z-10 px-5 pt-8 pb-5 sm:px-10">
+          <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-10 gap-y-4">
             <img src={asset('assets/brand/wordmark-light.svg')} alt="NUKKAD Coffee House" className="h-20 w-60 object-cover" loading="lazy" />
-            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
-              {[
-                ['moods', 'Menu'],
-                ['make', 'Make yours'],
-              ].map(([id, label]) => (
-                <a key={id} href={`#${id}`} className="nk-link" onClick={(event) => go(event, id)}>
-                  {label}
-                </a>
-              ))}
-              <button type="button" className="nk-link" onClick={() => setDrawer('bag')}>
-                Your bag
-              </button>
-            </nav>
             <p className="max-w-xs text-sm">NUKKAD is a concept café. Prices are for demonstration; nothing is ordered or charged.</p>
+          </div>
+          {/* A thin line, then the links with dividers at the left and the copyright at the right. */}
+          <div className="mx-auto mt-6 max-w-[1360px] border-t border-cream/55 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[15px]">
+              <nav aria-label="Footer" className="flex flex-wrap items-center gap-y-2">
+                {[
+                  ['moods', 'Coffee'],
+                  ['story', 'Our café'],
+                  ['visit', 'Contact'],
+                  ['make', 'Make yours'],
+                ].map(([id, label]) => (
+                  <a key={id} href={`#${id}`} className="nk-link cl-foot-link" onClick={(event) => go(event, id)}>
+                    {label}
+                  </a>
+                ))}
+                <button type="button" className="nk-link cl-foot-link" onClick={() => setDrawer('bag')}>
+                  Your bag
+                </button>
+              </nav>
+              <p className="text-sm font-semibold tracking-[0.04em] uppercase">© {new Date().getFullYear()} NUKKAD Coffee House</p>
+            </div>
           </div>
         </footer>
       </section>

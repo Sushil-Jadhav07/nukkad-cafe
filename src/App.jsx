@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import BagDrawer from './components/BagDrawer.jsx'
 import Closing from './components/Closing.jsx'
+import MenuCards from './components/MenuCards.jsx'
 import OurStory from './components/OurStory.jsx'
 import VisitUs from './components/VisitUs.jsx'
 import CoffeeWash from './components/CoffeeWash.jsx'
@@ -36,6 +37,7 @@ export default function App() {
         <PreparationStage />
         <CoffeeWash />
         <CupHandoff />
+        <MenuCards />
         <OurStory />
         <VisitUs />
         <Closing />
