@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "volumePolicy": "Reserve 5% headspace and selected foam volume. Body budget = size minus headspace minus foam minus ice displacement. Divide body budget by listed ratios. Syrup included inside milk or water allotment. Do not add ice solid volume twice.",
+  "icedLatte": {
+    "steps": [
+      "ice",
+      "milk",
+      "espresso",
+      "foam",
+      "finish"
+    ],
+    "iceDisplacementFraction": 0.2,
+    "bodyRatio": {
+      "milk": 0.8,
+      "espresso": 0.2
+    }
+  },
+  "hotLatte": {
+    "steps": [
+      "espresso",
+      "milk",
+      "foam",
+      "finish"
+    ],
+    "iceDisplacementFraction": 0,
+    "bodyRatio": {
+      "espresso": 0.2,
+      "milk": 0.8
+    }
+  },
+  "americano": {
+    "stepsHot": [
+      "espresso",
+      "water"
+    ],
+    "stepsIced": [
+      "ice",
+      "espresso",
+      "water"
+    ],
+    "bodyRatio": {
+      "espresso": 0.18,
+      "water": 0.82
+    }
+  },
+  "espresso": {
+    "steps": [
+      "espresso"
+    ],
+    "mlBySize": {
+      "single": 30,
+      "double": 60
+    }
+  },
+  "foamFraction": 0.07,
+  "notes": "Visual demo recipe model, not a commercial food service specification. No fruit, matcha, tea or filter-coffee assets are included."
+}

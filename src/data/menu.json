@@ -1,0 +1,193 @@
+[
+  {
+    "id": "espresso",
+    "name": "Gully Espresso",
+    "basePrice": 120,
+    "currency": "INR",
+    "image": "assets/cups/espresso.webp",
+    "cardColor": "#DBC3A7",
+    "temperatures": [
+      "hot"
+    ],
+    "defaultTemperature": "hot",
+    "recipeFamily": "espresso",
+    "sizes": [
+      {
+        "id": "single",
+        "ml": 30,
+        "extra": 0
+      },
+      {
+        "id": "double",
+        "ml": 60,
+        "extra": 40
+      }
+    ],
+    "milkAllowed": false,
+    "defaultSyrup": "none"
+  },
+  {
+    "id": "americano",
+    "name": "Bombay Black",
+    "basePrice": 180,
+    "currency": "INR",
+    "image": "assets/cups/americano.webp",
+    "cardColor": "#5B252B",
+    "temperatures": [
+      "hot",
+      "iced"
+    ],
+    "defaultTemperature": "iced",
+    "recipeFamily": "americano",
+    "sizes": [
+      {
+        "id": "small",
+        "ml": 250,
+        "extra": 0
+      },
+      {
+        "id": "medium",
+        "ml": 350,
+        "extra": 30
+      },
+      {
+        "id": "large",
+        "ml": 450,
+        "extra": 60
+      }
+    ],
+    "milkAllowed": false,
+    "defaultSyrup": "none"
+  },
+  {
+    "id": "flat-white",
+    "name": "Everyday Flat White",
+    "basePrice": 220,
+    "currency": "INR",
+    "image": "assets/cups/flat-white.webp",
+    "cardColor": "#C7AE8B",
+    "temperatures": [
+      "hot"
+    ],
+    "defaultTemperature": "hot",
+    "recipeFamily": "latte",
+    "sizes": [
+      {
+        "id": "small",
+        "ml": 250,
+        "extra": 0
+      },
+      {
+        "id": "medium",
+        "ml": 350,
+        "extra": 30
+      },
+      {
+        "id": "large",
+        "ml": 450,
+        "extra": 60
+      }
+    ],
+    "milkAllowed": true,
+    "defaultSyrup": "none"
+  },
+  {
+    "id": "vanilla-latte",
+    "name": "Vanilla Verandah",
+    "basePrice": 260,
+    "currency": "INR",
+    "image": "assets/cups/iced-vanilla.webp",
+    "cardColor": "#D8BB8F",
+    "temperatures": [
+      "hot",
+      "iced"
+    ],
+    "defaultTemperature": "iced",
+    "recipeFamily": "latte",
+    "sizes": [
+      {
+        "id": "small",
+        "ml": 250,
+        "extra": 0
+      },
+      {
+        "id": "medium",
+        "ml": 350,
+        "extra": 30
+      },
+      {
+        "id": "large",
+        "ml": 450,
+        "extra": 60
+      }
+    ],
+    "milkAllowed": true,
+    "defaultSyrup": "vanilla"
+  },
+  {
+    "id": "caramel-latte",
+    "name": "Caramel Chowk",
+    "basePrice": 280,
+    "currency": "INR",
+    "image": "assets/cups/iced-caramel.webp",
+    "cardColor": "#D79043",
+    "temperatures": [
+      "hot",
+      "iced"
+    ],
+    "defaultTemperature": "iced",
+    "recipeFamily": "latte",
+    "sizes": [
+      {
+        "id": "small",
+        "ml": 250,
+        "extra": 0
+      },
+      {
+        "id": "medium",
+        "ml": 350,
+        "extra": 30
+      },
+      {
+        "id": "large",
+        "ml": 450,
+        "extra": 60
+      }
+    ],
+    "milkAllowed": true,
+    "defaultSyrup": "caramel"
+  },
+  {
+    "id": "mocha",
+    "name": "Midnight Mocha",
+    "basePrice": 290,
+    "currency": "INR",
+    "image": "assets/cups/mocha.webp",
+    "cardColor": "#A55B36",
+    "temperatures": [
+      "hot",
+      "iced"
+    ],
+    "defaultTemperature": "iced",
+    "recipeFamily": "latte",
+    "sizes": [
+      {
+        "id": "small",
+        "ml": 250,
+        "extra": 0
+      },
+      {
+        "id": "medium",
+        "ml": 350,
+        "extra": 30
+      },
+      {
+        "id": "large",
+        "ml": 450,
+        "extra": 60
+      }
+    ],
+    "milkAllowed": true,
+    "defaultSyrup": "chocolate"
+  }
+]

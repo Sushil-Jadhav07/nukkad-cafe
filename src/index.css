@@ -1,0 +1,1070 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-cream: #fbf0dc;
+  --color-cream-deep: #f2e1c4;
+  --color-paper: #fff9eb;
+  --color-burgundy: #4b2025;
+  --color-burgundy-deep: #2d1217;
+  --color-orange: #a8440f;
+  --color-walnut: #5a3320;
+  --color-ink: #2a1410;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  html.nk-locked {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-burgundy-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  label,
+  input[type='range'] {
+    cursor: pointer;
+  }
+  button:disabled,
+  input:disabled {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 3px solid #e8762f;
+    outline-offset: 3px;
+  }
+  /* Section headings receive focus from navigation, not from the pointer. */
+  [data-focus-target]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+  .nk-title {
+    font-size: clamp(2.5rem, 5.6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+
+  .nk-skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 60;
+    transform: translateY(-200%);
+    border-radius: 999px;
+    background: var(--color-paper);
+    padding: 0.7rem 1.1rem;
+    font-weight: 700;
+  }
+  .nk-skip-link:focus {
+    transform: none;
+  }
+
+  /* Header: a small glass pill, centred at the top. Dark-tinted so cream text reads over any section.
+     It shrinks to a round button while the visitor scrolls down and opens again on scroll up or a tap
+     (src/components/Header.jsx). */
+  .nk-header {
+    position: fixed;
+    inset: 0.6rem 0 auto 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding: 0 0.5rem;
+    pointer-events: none;
+    color: var(--color-cream);
+  }
+  .nk-pill-nav {
+    position: relative;
+    display: flex;
+    height: 3.25rem;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgb(45 18 23 / 0.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 243 223 / 0.2),
+      inset 0 1px 0 rgb(255 243 223 / 0.22),
+      0 10px 30px -10px rgb(20 6 4 / 0.55);
+    pointer-events: auto;
+    transition: width 0.45s cubic-bezier(0.23, 1, 0.32, 1), transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nk-pill-nav[data-collapsed] {
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .nk-pill-nav[data-moving] {
+    overflow: hidden;
+  }
+  .nk-pill-row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0 0.5rem 0 0.9rem;
+    white-space: nowrap;
+    transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.12s, transform 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.12s;
+  }
+  .nk-pill-nav[data-collapsed] .nk-pill-row {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.96);
+    pointer-events: none;
+    transition-delay: 0s;
+    transition-duration: 0.18s;
+  }
+  .nk-pill-dot {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: var(--color-cream);
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition: opacity 0.18s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nk-pill-nav[data-collapsed] .nk-pill-dot {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0.16s;
+    transition-duration: 0.3s;
+  }
+  .nk-pill-count {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    min-width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 999px;
+    background: var(--color-cream);
+    padding: 0 0.25rem;
+    color: var(--color-burgundy);
+    font-size: 0.68rem;
+    font-weight: 800;
+    line-height: 1.05rem;
+    text-align: center;
+  }
+  .nk-brand {
+    display: block;
+    flex-shrink: 0;
+    margin-right: 0.35rem;
+  }
+  .nk-brand img {
+    width: 5.6rem;
+    height: 2rem;
+    object-fit: cover;
+  }
+  .nk-nav-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0 0.8rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nk-nav-link:hover {
+      background: rgb(255 243 223 / 0.16);
+    }
+  }
+  .nk-nav-bag {
+    margin-left: 0.15rem;
+    background: var(--color-cream);
+    color: var(--color-burgundy);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nk-nav-bag:hover {
+      background: #fff;
+    }
+  }
+  @media (max-width: 639px) {
+    .nk-pill-row {
+      padding: 0 0.3rem 0 0.7rem;
+    }
+    .nk-brand {
+      margin-right: 0.1rem;
+    }
+    .nk-brand img {
+      width: 4.1rem;
+      height: 1.5rem;
+    }
+    .nk-nav-link {
+      padding: 0 0.45rem;
+      font-size: 0.8rem;
+    }
+    .nk-nav-bag {
+      padding: 0 0.6rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nk-pill-nav,
+    .nk-pill-row,
+    .nk-pill-dot {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+
+  /* Short phones show only the step being poured, so the glass keeps its room. */
+  @media (max-width: 899px) and (max-height: 700px) {
+    .nk-steps-compact li:not(.nk-step-now) {
+      display: none;
+    }
+  }
+
+  /* Buttons */
+  .nk-btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    transition:
+      transform 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 0.2s;
+  }
+  .nk-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .nk-btn:disabled {
+    opacity: 0.55;
+  }
+  .nk-btn-primary {
+    background: var(--color-burgundy);
+    color: var(--color-cream);
+  }
+  .nk-btn-primary:hover:not(:disabled) {
+    background: #6a2c33;
+  }
+  .nk-btn-light {
+    background: var(--color-cream);
+    color: var(--color-burgundy);
+  }
+  .nk-btn-light:hover:not(:disabled) {
+    background: #fff;
+  }
+  .nk-icon-btn {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgb(75 32 37 / 0.08);
+    color: var(--color-burgundy);
+    transition: background-color 0.2s;
+  }
+  .nk-icon-btn:hover:not(:disabled) {
+    background: rgb(75 32 37 / 0.18);
+  }
+  .nk-icon-btn:disabled {
+    opacity: 0.35;
+  }
+  .nk-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .nk-link:disabled {
+    opacity: 0.5;
+  }
+
+  /* Arrival */
+  .nk-hero-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  /* On tall, squarish or short screens the header would cover the shop sign. */
+  @media (max-aspect-ratio: 4/3), (max-height: 500px) {
+    .nk-hero-media {
+      top: 4.25rem;
+    }
+  }
+  .nk-hero-copy {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 6.5rem;
+    left: 1.25rem;
+    pointer-events: none;
+    text-shadow: 0 2px 18px rgb(24 6 12 / 0.75);
+  }
+  .nk-hero-copy::before {
+    content: '';
+    position: absolute;
+    inset: -5rem -6rem -7rem -3rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(24 6 12 / 0.55), rgb(24 6 12 / 0));
+  }
+  .nk-hero-title {
+    font-size: clamp(2.6rem, min(7.4vw, 13svh), 7.5rem);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+  .nk-hero-scrim {
+    background: linear-gradient(to top, rgb(24 6 12 / 0.75), rgb(24 6 12 / 0) 60%);
+  }
+  .nk-hero-cue {
+    position: absolute;
+    right: 50%;
+    bottom: 4.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    translate: 50% 0;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    text-shadow: 0 1px 10px rgb(24 6 12 / 0.9);
+  }
+  .nk-journey {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1rem;
+    display: flex;
+    width: min(26rem, calc(100% - 12.5rem));
+    gap: 0.4rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-shadow: 0 1px 8px rgb(24 6 12 / 0.95);
+  }
+  .nk-journey span {
+    flex-basis: 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .nk-journey i {
+    display: block;
+    height: 3px;
+    margin-bottom: 0.4rem;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--color-cream), var(--color-cream)) no-repeat rgb(255 243 223 / 0.32);
+    background-size: calc(clamp(0, (var(--p, 0) - var(--from)) / var(--share), 1) * 100%) 100%;
+  }
+  .nk-frame-note.nk-hero-note {
+    top: 5rem;
+    z-index: 5;
+  }
+  @media (min-width: 640px) {
+    .nk-hero-copy {
+      right: auto;
+      left: 5vw;
+    }
+    .nk-journey {
+      bottom: 2.5rem;
+      left: 2.5rem;
+      font-size: 0.75rem;
+    }
+  }
+  /* Phones: the progress line gets its own row above the button. */
+  @media (max-width: 639px) {
+    .nk-journey {
+      right: 1rem;
+      bottom: 5.25rem;
+      width: auto;
+    }
+    .nk-hero-cue {
+      bottom: 7.5rem;
+    }
+    .nk-hero-copy {
+      bottom: 10.5rem;
+    }
+  }
+  /* Short landscape screens: keep the progress line off the doors. */
+  @media (max-height: 500px) {
+    .nk-journey {
+      bottom: 0.75rem;
+      left: 1rem;
+      width: 14rem;
+      font-size: 0.65rem;
+    }
+    .nk-hero-copy {
+      bottom: 4.5rem;
+    }
+    .nk-hero-cue {
+      display: none;
+    }
+  }
+
+  .nk-scrim-pour {
+    background: linear-gradient(to right, rgb(24 9 5 / 0.9), rgb(24 9 5 / 0.74) 30%, rgb(24 9 5 / 0) 56%);
+    pointer-events: none;
+  }
+  .nk-frame-note {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    border-radius: 999px;
+    background: rgb(24 9 5 / 0.86);
+    padding: 0.4rem 1rem;
+    color: var(--color-cream);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  /* A short, plainly deliberate cut from the street's sunset to the daylit counter. */
+  .nk-studio-veil {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-burgundy-deep);
+    font-size: clamp(1.2rem, 2.4vw, 2rem);
+    font-weight: 800;
+    pointer-events: none;
+    animation: nk-veil 1.1s ease-in forwards;
+  }
+  @keyframes nk-veil {
+    0%,
+    45% {
+      opacity: 1;
+      visibility: visible;
+    }
+    100% {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  .nk-prompt {
+    width: min(30rem, calc(100vw - 2rem));
+    max-height: calc(100svh - 2rem);
+    margin: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--color-paper);
+    padding: 1.5rem;
+    color: var(--color-burgundy);
+  }
+  .nk-prompt::backdrop {
+    background: rgb(24 9 5 / 0.66);
+  }
+  .nk-btn-quiet {
+    background: var(--color-cream-deep);
+    color: var(--color-burgundy);
+  }
+
+  .nk-scrim-left {
+    background: linear-gradient(to right, rgb(28 10 6 / 0.5), rgb(28 10 6 / 0) 52%);
+    pointer-events: none;
+  }
+  .nk-skip {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.5rem;
+    z-index: 5;
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-cream);
+    padding: 0 1.2rem;
+    color: var(--color-burgundy);
+    font-weight: 800;
+  }
+  @media (min-width: 640px) {
+    .nk-skip {
+      right: 2.5rem;
+      bottom: 2rem;
+    }
+  }
+
+  /* Customizer */
+  .nk-fieldset {
+    margin-bottom: 1.35rem;
+  }
+  .nk-legend {
+    margin-bottom: 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+  .nk-pill {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-cream-deep);
+    padding: 0.4rem 1.05rem;
+    color: var(--color-burgundy);
+    font-weight: 700;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .nk-pill:has(input:focus-visible) {
+    outline: 3px solid #e8762f;
+    outline-offset: 3px;
+  }
+  .nk-pill:hover {
+    background: #e9d2ab;
+  }
+  .nk-pill:has(input:checked) {
+    background: var(--color-burgundy);
+    color: var(--color-cream);
+  }
+  .nk-pill-extra {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .nk-pill-off,
+  .nk-pill-off:hover {
+    background: transparent;
+    cursor: default;
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+  .nk-pill-dark {
+    min-height: 40px;
+    background: rgb(255 243 223 / 0.14);
+    padding-inline: 0.65rem;
+    color: var(--color-cream);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .nk-pill-dark:hover {
+    background: rgb(255 243 223 / 0.26);
+  }
+  .nk-pill-dark:has(input:checked) {
+    background: var(--color-cream);
+    color: var(--color-burgundy);
+  }
+  .nk-pill-dark.nk-pill-off {
+    background: transparent;
+    padding-inline: 0.25rem;
+    opacity: 0.75;
+    text-decoration: none;
+  }
+
+  /* Preparation */
+  .nk-step {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+    font-size: 0.95rem;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .nk-step-now {
+    background: var(--color-cream);
+    color: var(--color-burgundy);
+  }
+  .nk-step-waiting {
+    opacity: 0.78;
+  }
+  .nk-step-mark {
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(255 243 223 / 0.28);
+  }
+  .nk-step-done .nk-step-mark {
+    background: var(--color-cream);
+    color: var(--color-burgundy);
+  }
+  .nk-step-now .nk-step-mark {
+    background: #d0631f;
+  }
+  .nk-range {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    appearance: none;
+    background: transparent;
+  }
+  .nk-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #e8762f var(--fill), rgb(255 243 223 / 0.3) var(--fill));
+  }
+  .nk-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 243 223 / 0.3);
+  }
+  .nk-range::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #e8762f;
+  }
+  .nk-range::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    appearance: none;
+    border-radius: 999px;
+    background: var(--color-cream);
+  }
+  .nk-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-cream);
+  }
+  .nk-range:disabled {
+    opacity: 0.45;
+  }
+  .nk-loading {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    background: var(--color-burgundy-deep);
+    padding: 0.7rem 1.2rem;
+    color: var(--color-cream);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Handoff and receipt */
+  .nk-contact {
+    position: absolute;
+    display: block;
+    height: 30px;
+    transform: translate(-50%, -55%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(38 12 5 / 0.55), rgb(38 12 5 / 0));
+    pointer-events: none;
+  }
+  .nk-receipt {
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding: 0.8rem 1.5rem 1.9rem;
+    color: var(--color-burgundy);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .nk-receipt h3,
+  .nk-receipt img {
+    text-align: center;
+  }
+  .nk-receipt-block {
+    margin-top: 0.5rem;
+    border-top: 2px dashed rgb(75 32 37 / 0.28);
+    padding-top: 0.4rem;
+  }
+  .nk-receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.06rem 0;
+  }
+  .nk-receipt-row dd {
+    text-align: right;
+  }
+  @media (min-width: 900px) and (max-height: 840px) {
+    .nk-receipt {
+      padding-top: 0.5rem;
+      padding-bottom: 1.6rem;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+    .nk-receipt img {
+      height: 2.25rem;
+    }
+    .nk-receipt h3 {
+      font-size: 1.15rem;
+    }
+    .nk-receipt .nk-btn {
+      min-height: 40px;
+      margin-top: 0.4rem;
+      padding-block: 0.4rem;
+    }
+    .nk-receipt .nk-icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+    .nk-receipt .nk-link {
+      min-height: 28px;
+    }
+  }
+  .nk-roll {
+    position: absolute;
+    right: -10px;
+    left: -10px;
+    height: 20px;
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #fffdf6, #e9d6b4);
+    box-shadow: 0 6px 12px rgb(75 32 37 / 0.28);
+  }
+
+  /* Drawers */
+  .nk-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100%, 460px);
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 0 0 auto;
+    border: 0;
+    padding: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+  }
+  .nk-drawer::backdrop {
+    background: rgb(25 8 6 / 0.62);
+  }
+  .nk-drawer[open] {
+    animation: nk-slide-in 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .nk-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.85rem;
+    border-radius: 1.25rem;
+    padding: 0.75rem;
+    color: var(--color-burgundy);
+    transition: background-color 0.2s;
+  }
+  .nk-row:hover {
+    background: var(--color-cream-deep);
+  }
+
+  /* Liquid motion, only transform and opacity (and the stream highlight) */
+  .nk-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nk-ripple 1.1s linear infinite;
+  }
+  .nk-droplet {
+    animation: nk-droplet 0.62s linear infinite;
+  }
+  .nk-stream-shine {
+    animation: nk-flow 0.6s linear infinite;
+  }
+  .nk-steam {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nk-steam 4s ease-in-out infinite;
+  }
+  .nk-paused * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes nk-slide-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@keyframes nk-ripple {
+  from {
+    transform: scale(0.15);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes nk-droplet {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(var(--dx), -54px);
+  }
+  100% {
+    transform: translate(calc(var(--dx) * 1.8), 4px);
+    opacity: 0;
+  }
+}
+@keyframes nk-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes nk-steam {
+  0% {
+    transform: translate(0, 60px) scale(0.6);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(26px, -150px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Filmed preparation */
+  .nk-film-media {
+    position: absolute;
+    inset: 4.25rem 0 0 0;
+    overflow: hidden;
+    background: var(--color-burgundy-deep);
+  }
+  .nk-film-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(24 9 5 / 0.82), rgb(24 9 5 / 0.55) 24%, rgb(24 9 5 / 0) 46%);
+    pointer-events: none;
+  }
+  .nk-film-copy {
+    position: absolute;
+    top: 7rem;
+    left: 4vw;
+    width: min(34vw, 440px);
+  }
+  .nk-film-title {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+  .nk-film-timeline {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 4vw;
+    display: flex;
+    width: min(34vw, 440px);
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .nk-film-timeline li {
+    flex-basis: 0;
+    min-width: 0;
+    color: rgb(251 240 220 / 0.7);
+  }
+  .nk-film-timeline li[data-state='now'],
+  .nk-film-timeline li[data-state='done'] {
+    color: var(--color-cream);
+  }
+  .nk-film-timeline i {
+    display: block;
+    height: 3px;
+    margin-bottom: 0.45rem;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--color-cream), var(--color-cream)) no-repeat rgb(255 243 223 / 0.3);
+    background-size: calc(var(--fill, 0) * 100%) 100%;
+  }
+  @media (max-width: 899px) {
+    .nk-film-scrim {
+      background: linear-gradient(to bottom, rgb(24 9 5 / 0.82), rgb(24 9 5 / 0.5) 38%, rgb(24 9 5 / 0) 56%);
+    }
+    .nk-film-copy {
+      top: 4.9rem;
+      left: 1rem;
+      right: 1rem;
+      width: auto;
+    }
+    .nk-film-title {
+      font-size: clamp(1.5rem, 7vw, 2.2rem);
+    }
+    .nk-film-timeline {
+      top: auto;
+      bottom: 0.9rem;
+      left: 1rem;
+      right: 1rem;
+      width: auto;
+      font-size: 0.7rem;
+    }
+  }
+
+  /* The cream curve that covers the filmed glass, and the glass that is carried on */
+  .nk-wipe {
+    position: absolute;
+    top: 0;
+    left: -8%;
+    width: 116%;
+    height: 135%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    visibility: hidden;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .nk-glass-layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* The travelling glass is wider than a phone; what is off the sides must not widen the page. */
+    overflow-x: clip;
+    z-index: 6;
+    pointer-events: none;
+  }
+  .nk-glass {
+    position: absolute;
+    max-width: none;
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+
+  /* Cream Ripple */
+  .nk-cream {
+    position: relative;
+    overflow: hidden;
+    background: #fff9f0;
+    color: var(--color-burgundy);
+    min-height: 100svh;
+    padding: 5.5rem 1.25rem 3rem;
+  }
+  .nk-cream-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 50%;
+    will-change: transform, opacity;
+  }
+  .nk-cream-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(255 249 240 / 0.78), rgb(255 249 240 / 0) 34%, rgb(255 249 240 / 0) 62%, rgb(255 249 240 / 0.7));
+    pointer-events: none;
+  }
+  .nk-cream-heading,
+  .nk-cream-panel {
+    position: relative;
+    z-index: 2;
+  }
+  .nk-cream-kicker {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+  .nk-cream-title {
+    margin-top: 0.6rem;
+    font-size: clamp(2.4rem, 5.2vw, 4.8rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+  .nk-cream-anchor {
+    position: relative;
+    z-index: 1;
+    height: min(46svh, 420px);
+    margin: 1.5rem auto 0;
+  }
+  .nk-cream-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 150%;
+    max-width: none;
+    transform: translate(-50%, 50%);
+    pointer-events: none;
+  }
+  .nk-cream-panel {
+    margin: 2.5rem auto 0;
+    max-width: 26rem;
+  }
+  .nk-cream-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgb(75 32 37 / 0.14);
+    font-size: 0.97rem;
+  }
+  .nk-cream-rows dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-orange);
+    font-weight: 700;
+  }
+  .nk-cream-rows dd {
+    text-align: right;
+    font-weight: 700;
+  }
+  .nk-cream-rows {
+    margin-top: 0.9rem;
+  }
+  @media (min-width: 900px) {
+    .nk-cream {
+      height: max(100svh, 640px);
+      padding: 0;
+    }
+    .nk-cream-veil {
+      background: linear-gradient(to right, rgb(255 249 240 / 0.72), rgb(255 249 240 / 0) 38%, rgb(255 249 240 / 0) 60%, rgb(255 249 240 / 0.72));
+    }
+    .nk-cream-heading {
+      position: absolute;
+      top: 50%;
+      left: 5vw;
+      width: 28%;
+      transform: translateY(-50%);
+    }
+    .nk-cream-anchor {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      height: min(54svh, 560px);
+      margin: 0;
+      transform: translate(-50%, -50%);
+    }
+    .nk-cream-panel {
+      position: absolute;
+      top: 52%;
+      right: 5vw;
+      width: 25%;
+      min-width: 20rem;
+      margin: 0;
+      transform: translateY(-50%);
+    }
+  }
+}

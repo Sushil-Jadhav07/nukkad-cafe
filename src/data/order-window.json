@@ -1,0 +1,84 @@
+{
+  "master": {
+    "file": "window-master.webp",
+    "width": 1254,
+    "height": 1254
+  },
+  "shutter": {
+    "file": "shutter-panel.webp",
+    "width": 1254,
+    "height": 1254,
+    "left": 86,
+    "top": 88,
+    "right": 1169,
+    "bottom": 1165
+  },
+  "aperture": {
+    "left": 0.15,
+    "top": 0.18,
+    "width": 0.7,
+    "height": 0.65
+  },
+  "cups": {
+    "espresso": {
+      "file": "cups/espresso.webp",
+      "ratio": 0.38,
+      "width": 1312,
+      "height": 1199,
+      "left": 227,
+      "top": 115,
+      "right": 1079,
+      "bottom": 1109
+    },
+    "americano": {
+      "file": "cups/americano.webp",
+      "ratio": 0.66,
+      "width": 1086,
+      "height": 1448,
+      "left": 150,
+      "top": 111,
+      "right": 906,
+      "bottom": 1341
+    },
+    "flat-white": {
+      "file": "cups/flat-white.webp",
+      "ratio": 0.64,
+      "width": 1086,
+      "height": 1448,
+      "left": 116,
+      "top": 30,
+      "right": 967,
+      "bottom": 1416
+    },
+    "vanilla-latte": {
+      "file": "cups/iced-vanilla.webp",
+      "ratio": 0.64,
+      "width": 1199,
+      "height": 1312,
+      "left": 141,
+      "top": 66,
+      "right": 1062,
+      "bottom": 1262
+    },
+    "caramel-latte": {
+      "file": "cups/iced-caramel.webp",
+      "ratio": 0.66,
+      "width": 1199,
+      "height": 1312,
+      "left": 142,
+      "top": 65,
+      "right": 1057,
+      "bottom": 1262
+    },
+    "mocha": {
+      "file": "cups/mocha.webp",
+      "ratio": 0.66,
+      "width": 1086,
+      "height": 1448,
+      "left": 112,
+      "top": 27,
+      "right": 969,
+      "bottom": 1418
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "opening": {
+    "status": "ready",
+    "type": "frames",
+    "src": "hero"
+  },
+  "preparationVideo": {
+    "status": "ready",
+    "type": "frames",
+    "src": "nukkad-preparation",
+    "fixedRecipe": {
+      "coffeeId": "caramel-latte",
+      "temperature": "iced",
+      "size": "medium",
+      "milk": "oat",
+      "sweetness": "regular",
+      "foam": "cold-foam",
+      "finish": "none",
+      "quantity": 1
+    }
+  },
+  "policy": "Do not fetch null URLs. The cinematic preparation is five filmed frame sequences of one fixed recipe, listed in preparation-frames.json. No caramel drizzle was filmed. The opening is four filmed frame sequences, listed in hero-frames.json."
+}

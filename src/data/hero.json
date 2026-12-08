@@ -1,0 +1,19 @@
+{
+  "trackScreens": 7,
+  "cropTop": 0,
+  "copyFade": [30, 110],
+  "cache": {
+    "desktop": { "capacity": 36, "concurrency": 8, "keepWithin": 160 },
+    "mobile": { "capacity": 28, "concurrency": 6, "keepWithin": 160 }
+  },
+  "focus": [
+    { "id": "01-coastline", "frame": 1, "x": 0.5 },
+    { "id": "01-coastline", "frame": 112, "x": 0.56 },
+    { "id": "01-coastline", "frame": 236, "x": 0.82 },
+    { "id": "02-street", "frame": 1, "x": 0.82 },
+    { "id": "02-street", "frame": 236, "x": 0.8 },
+    { "id": "03-entrance", "frame": 1, "x": 0.8 },
+    { "id": "03-entrance", "frame": 69, "x": 0.62 },
+    { "id": "03-entrance", "frame": 125, "x": 0.5 }
+  ]
+}

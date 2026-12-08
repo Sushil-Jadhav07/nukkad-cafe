@@ -1,0 +1,156 @@
+/* Layers added to the "Pick a cup, pick a mood" colour wash (#moods): a background picture, a
+   luminous circle, and the ingredients. Every selector starts with .cw- and touches nothing else.
+   The circle and ingredients drift a little against the pointer, using --lean-x / --lean-y, which
+   the colour wash sets while it leans the cup. The word and the text stay still. */
+.cw-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cw-disc-wrap {
+  --cw-disc: min(48vw, 75svh);
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  width: var(--cw-disc);
+  aspect-ratio: 1;
+  margin: calc(var(--cw-disc) / -2) 0 0 calc(var(--cw-disc) / -2);
+  animation: cw-disc-in 780ms cubic-bezier(0.76, 0, 0.24, 1) 180ms both;
+}
+.cw-disc-move {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(calc(var(--lean-x, 0) * -4px), calc(var(--lean-y, 0) * -3.2px), 0);
+}
+/* The luminous circle, built in CSS from the slide's own colour (--disc, the flat colour of the kit's
+   circle). Lit from the upper left: a soft key light, a gentle fall-off towards the lower right, a thin
+   warm rim, a bounce of light along the bottom edge, a halo of its own colour around it, and a wide,
+   quiet shadow under it. Only the wrapper moves (transform), so nothing here repaints while it does. */
+.cw-disc {
+  --d: var(--disc, #f4ac48);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 25%, color-mix(in oklab, var(--d) 30%, #fff7e6) 0%, color-mix(in oklab, var(--d) 72%, #fff7e6) 16%, transparent 34%),
+    radial-gradient(circle at 36% 30%, color-mix(in oklab, var(--d) 82%, #fff7e6) 0%, var(--d) 46%, color-mix(in oklab, var(--d) 86%, #3a1208) 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--d) 55%, #fff),
+    inset 0 calc(var(--cw-disc) * -0.035) calc(var(--cw-disc) * 0.06) calc(var(--cw-disc) * -0.02) color-mix(in oklab, var(--d) 70%, #3a1208),
+    0 0 calc(var(--cw-disc) * 0.22) calc(var(--cw-disc) * 0.012) color-mix(in oklab, var(--d) 42%, transparent),
+    0 calc(var(--cw-disc) * 0.07) calc(var(--cw-disc) * 0.18) calc(var(--cw-disc) * -0.05) rgb(20 6 4 / 0.34);
+}
+/* Light bouncing back up along the lower edge. */
+.cw-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 118%, color-mix(in oklab, var(--d) 40%, #fff3d6) 0%, transparent 42%);
+  opacity: 0.42;
+  pointer-events: none;
+}
+/* The old colour layer holds the leaving slide's circle: it just sits there, under the sweep. */
+.cw-disc-wrap[data-leaving] {
+  animation: none;
+}
+
+/* The ingredients: one picture drawn twice, each copy clipped to its half, so the left and right
+   groups can drift on their own without moving the whole canvas. */
+.cw-ing-wrap {
+  position: absolute;
+  inset: 0;
+}
+.cw-ing-wrap[data-side='l'] {
+  clip-path: inset(0 50% 0 0);
+  animation: cw-ing-in 700ms cubic-bezier(0.76, 0, 0.24, 1) 300ms both;
+}
+.cw-ing-wrap[data-side='r'] {
+  clip-path: inset(0 0 0 50%);
+  animation: cw-ing-in 700ms cubic-bezier(0.76, 0, 0.24, 1) 360ms both;
+}
+.cw-ing-wrap[data-leaving] {
+  animation: cw-out 220ms ease-in both;
+}
+.cw-ing-area {
+  position: absolute;
+  inset: 12.5% 5%;
+  display: grid;
+  place-items: center;
+}
+.cw-ing-move {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  transform: translate3d(calc(var(--lean-x, 0) * -12px * var(--k)), calc(var(--lean-y, 0) * -8.4px * var(--k)), 0);
+}
+.cw-ing {
+  display: block;
+  width: min(100%, calc(max(100svh, 38rem) * 0.75 * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  opacity: 0.95;
+}
+
+/* The cup: leaned a few degrees from its base, and floating gently. The shadow underneath thins out as
+   the cup rises. Only transform and opacity change. */
+.cw-tilt {
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 100%;
+}
+.cw-float {
+  animation: cw-float 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.cw-contact {
+  animation: cw-contact 5.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes cw-float {
+  from { transform: translate3d(0, 4px, 0); }
+  to { transform: translate3d(0, -16px, 0); }
+}
+@keyframes cw-contact {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+/* While the chosen cup floats down, the takeaway cup waits invisible on the podium, then fades in as the
+   flying copy lands on it (src/lib/serveFlight.js). */
+[data-testid='traveller'] {
+  transition: opacity 220ms ease;
+}
+html[data-serving] [data-testid='traveller'] {
+  opacity: 0;
+}
+
+@keyframes cw-disc-in {
+  from { opacity: 0; transform: scale(0.88); }
+}
+@keyframes cw-ing-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes cw-out {
+  to { opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .cw-disc-wrap {
+    --cw-disc: min(82vw, 54svh);
+    top: 42%;
+  }
+  .cw-ing-area {
+    inset: 12.5% 7%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-disc-wrap,
+  .cw-ing-wrap,
+  .cw-float,
+  .cw-contact {
+    animation: none !important;
+  }
+  .cw-ing-wrap[data-leaving] {
+    display: none;
+  }
+}

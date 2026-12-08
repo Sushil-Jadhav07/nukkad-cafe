@@ -1,0 +1,122 @@
+{
+  "cups": {
+    "espresso": {
+      "width": 1312,
+      "height": 1199,
+      "left": 227,
+      "top": 115,
+      "right": 1079,
+      "bottom": 1109
+    },
+    "americano": {
+      "width": 1086,
+      "height": 1448,
+      "left": 150,
+      "top": 111,
+      "right": 906,
+      "bottom": 1341
+    },
+    "flat-white": {
+      "width": 1086,
+      "height": 1448,
+      "left": 116,
+      "top": 30,
+      "right": 967,
+      "bottom": 1416
+    },
+    "iced-vanilla": {
+      "width": 1199,
+      "height": 1312,
+      "left": 141,
+      "top": 66,
+      "right": 1062,
+      "bottom": 1262
+    },
+    "iced-caramel": {
+      "width": 1199,
+      "height": 1312,
+      "left": 142,
+      "top": 65,
+      "right": 1057,
+      "bottom": 1262
+    },
+    "mocha": {
+      "width": 1086,
+      "height": 1448,
+      "left": 112,
+      "top": 27,
+      "right": 969,
+      "bottom": 1418
+    }
+  },
+  "ingredients": {
+    "espresso": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": false,
+        "right": false,
+        "top": false,
+        "bottom": false
+      }
+    },
+    "americano": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": false,
+        "right": false,
+        "top": false,
+        "bottom": false
+      }
+    },
+    "flat-white": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": false,
+        "right": true,
+        "top": true,
+        "bottom": false
+      }
+    },
+    "vanilla-latte": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": true,
+        "right": false,
+        "top": false,
+        "bottom": false
+      }
+    },
+    "caramel-latte": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": false,
+        "right": false,
+        "top": false,
+        "bottom": false
+      }
+    },
+    "mocha": {
+      "width": 1672,
+      "height": 941,
+      "touches": {
+        "left": false,
+        "right": true,
+        "top": false,
+        "bottom": false
+      }
+    }
+  },
+  "discs": {
+    "espresso": "#f4ac48",
+    "americano": "#b97439",
+    "flat-white": "#f4c78f",
+    "vanilla-latte": "#ffe3b4",
+    "caramel-latte": "#efad40",
+    "mocha": "#a9562d"
+  }
+}

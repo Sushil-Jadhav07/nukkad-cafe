@@ -1,0 +1,128 @@
+/* The line sits behind the cups. The stage is pulled up so the middle cup's top reaches into the second line;
+   --cl-fs is the headline size, so the overlap scales with it. */
+#closing {
+  --cl-fs: clamp(3rem, 8.6vw, 8.2rem);
+}
+.cl-title {
+  font-size: var(--cl-fs);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.cl-stage {
+  margin-top: calc(var(--cl-fs, 8rem) * -0.44 - 36px);
+}
+
+/* The closing line-up: five cups on a gentle arc. They fan up into place once when the stage first comes into view,
+   then float. Everything moves with transform and opacity only. */
+
+.cl-glow {
+  position: absolute;
+  inset: 4% 8% 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(226 140 74 / 0.32), rgb(226 140 74 / 0.1) 55%, transparent);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 1400ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 1600ms cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+[data-in] .cl-glow {
+  opacity: 1;
+  transform: none;
+}
+
+/* One cup: the wrapper places it, .cl-arc fans it in and tips it along the curve, .cl-bob floats it. */
+.cl-arc {
+  position: relative;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: translateY(150px) scale(0.8);
+  transition:
+    opacity 600ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms),
+    transform 1100ms cubic-bezier(0.34, 1.32, 0.64, 1) var(--d, 0ms);
+}
+[data-in] .cl-arc {
+  opacity: 1;
+  transform: rotate(var(--rot, 0deg));
+}
+.cl-bob {
+  will-change: transform;
+}
+[data-in] .cl-bob {
+  animation: cl-bob var(--bob, 5.6s) ease-in-out calc(var(--d, 0ms) + 1000ms) infinite;
+}
+.cl-shadow {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 30px;
+  transform: translate(-50%, -55%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(38 12 5 / 0.55), rgb(38 12 5 / 0));
+  pointer-events: none;
+}
+[data-in] .cl-shadow {
+  animation: cl-shadow var(--bob, 5.6s) ease-in-out calc(var(--d, 0ms) + 1000ms) infinite;
+}
+
+/* Beans drift slowly once the section has come in. */
+.cl-bean {
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms);
+}
+[data-in] .cl-bean {
+  opacity: 1;
+  animation: cl-bean var(--bob, 7s) ease-in-out var(--d, 0ms) infinite;
+}
+
+@keyframes cl-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(0.9deg);
+  }
+}
+@keyframes cl-shadow {
+  0%,
+  100% {
+    transform: translate(-50%, -55%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -55%) scale(0.82);
+    opacity: 0.65;
+  }
+}
+@keyframes cl-bean {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-glow,
+  .cl-arc,
+  .cl-bean {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .cl-arc {
+    transform: rotate(var(--rot, 0deg));
+  }
+  .cl-bob,
+  .cl-shadow,
+  .cl-bean {
+    animation: none !important;
+  }
+}

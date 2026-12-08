@@ -1,0 +1,386 @@
+/* Our Story and Visit NUKKAD, matched to the approved references (Story 1035 x 526, Visit 1050 x 376).
+   On desktop each section is a box with its reference's aspect ratio and everything is placed in percent of it and
+   sized in cqw (1cqw = 1% of the box), so the proportions hold at every width. Below 960px they stack. */
+
+.sv-serif {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* One reveal for both sections, played once when the section first comes into view. */
+.sv-reveal,
+.sv-rise {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms);
+}
+[data-in] .sv-reveal,
+[data-in] .sv-rise {
+  opacity: 1;
+  transform: none;
+}
+
+.sv-swash {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+/* ---------- Our Story ---------- */
+.sv-story {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f6e2c4;
+  /* The reference's burgundy, a touch lighter toward the right. */
+  background:
+    radial-gradient(70% 90% at 88% 40%, rgb(104 20 28 / 0.55), transparent 70%),
+    #560d14;
+  padding: 56px 24px 150px;
+}
+.sv-story-box {
+  display: grid;
+  gap: 28px;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.sv-map {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  width: min(86%, 520px);
+  height: auto;
+  pointer-events: none;
+  /* The patch is burgundy-backed, so its top and right edges fade into the same burgundy. */
+  -webkit-mask-image: linear-gradient(to top, #000 70%, transparent), linear-gradient(to right, #000 80%, transparent);
+  mask-image: linear-gradient(to top, #000 70%, transparent), linear-gradient(to right, #000 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.sv-story-copy,
+.sv-photo {
+  position: relative;
+  z-index: 1;
+}
+.sv-story-title {
+  margin: 0;
+  font-size: clamp(3rem, 14vw, 4.5rem);
+  line-height: 1;
+  color: #f6e2c4;
+  outline: none;
+}
+.sv-story-text {
+  margin: 22px 0 0;
+  max-width: 17em;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.sv-story-swash {
+  width: 120px;
+  margin-top: 18px;
+  color: #f6e2c4;
+}
+.sv-photo {
+  margin: 0;
+  /* Rectangular: the reference photographs have square corners. */
+  border-radius: 0;
+}
+.sv-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sv-exterior {
+  max-width: 520px;
+}
+.sv-barista {
+  width: 64%;
+  max-width: 340px;
+  justify-self: end;
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .sv-story {
+    padding: 72px 40px 150px;
+  }
+  .sv-story-box {
+    grid-template-columns: 392fr 255fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .sv-story-copy {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+  }
+  .sv-exterior,
+  .sv-barista {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+  }
+  .sv-barista {
+    margin-top: 29px;
+  }
+}
+
+@media (min-width: 960px) {
+  .sv-story {
+    padding: 0;
+  }
+  .sv-story-box {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1035 / 526;
+  }
+  .sv-map {
+    /* The patch is 363 wide in the 1035-wide reference: 35.07%. Of the box, not of the section. */
+    left: 0;
+    width: 35.07%;
+    max-width: none;
+  }
+  .sv-story-copy {
+    position: absolute;
+    left: 3.95%;
+    top: 19%;
+    width: 31%;
+  }
+  .sv-story-title {
+    font-size: 6.25cqw;
+    line-height: 0.92;
+  }
+  .sv-story-text {
+    margin-top: 2cqw;
+    max-width: 27cqw;
+    font-size: 2.03cqw;
+    line-height: 1.2;
+  }
+  .sv-story-swash {
+    width: 12cqw;
+    margin-top: 1.1cqw;
+  }
+  .sv-photo {
+    position: absolute;
+  }
+  .sv-exterior {
+    left: 35.1%;
+    top: 13.1%;
+    width: 37.9%;
+    max-width: none;
+  }
+  .sv-barista {
+    left: 74.5%;
+    top: 18.6%;
+    width: 24.6%;
+    max-width: none;
+  }
+}
+/* The map patch lives in the section, not the box, so on desktop it is placed against the box's own corner. */
+@media (min-width: 960px) {
+  .sv-map {
+    position: absolute;
+  }
+}
+
+/* ---------- Visit NUKKAD ---------- */
+.sv-visit {
+  position: relative;
+  overflow: hidden;
+  background: #2a0d12;
+  color: #f9efd8;
+}
+/* The photograph melts into the closing section below it instead of ending on a hard edge. */
+.sv-visit::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(110px, 16vw, 260px);
+  background: linear-gradient(
+    to bottom,
+    rgb(45 18 23 / 0) 0%,
+    rgb(45 18 23 / 0.16) 22%,
+    rgb(45 18 23 / 0.5) 50%,
+    rgb(45 18 23 / 0.84) 78%,
+    #2d1217 100%
+  );
+  pointer-events: none;
+}
+.sv-visit-title-wrap,
+.sv-card {
+  z-index: 2;
+}
+.sv-visit-stage {
+  display: grid;
+}
+.sv-visit-photo {
+  grid-area: 2 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 36% center;
+  /* Stacked, the photograph fades out into the dark under it, where the card sits. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
+  mask-image: linear-gradient(to bottom, #000 68%, transparent);
+}
+.sv-visit-title-wrap {
+  grid-area: 1 / 1;
+  /* Stacked: the title sits on the dark burgundy above the photograph, so it never covers the cafe's sign. */
+  padding: 44px 24px 28px;
+}
+.sv-visit-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 11vw, 3.6rem);
+  line-height: 1.05;
+  color: #fdf6e2;
+  outline: none;
+}
+.sv-visit-swash {
+  width: 110px;
+  margin-top: 14px;
+  color: #fdf6e2;
+}
+.sv-card {
+  grid-area: 3 / 1;
+  display: flex;
+  flex-direction: column;
+  margin: 28px 24px 56px;
+  max-width: 400px;
+  border-radius: 20px;
+  padding: 28px 28px 28px;
+  color: #5a2a22;
+  background:
+    radial-gradient(120% 90% at 0% 0%, #fcecd0 0%, transparent 60%),
+    #f8e2bd;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+.sv-card-title {
+  margin: 0;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #6f0d1f;
+}
+.sv-card-swash {
+  width: 60px;
+  margin-top: 12px;
+  color: #6f0d1f;
+}
+.sv-card-text {
+  margin: 20px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.sv-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 28px;
+  min-height: 48px;
+  border-radius: 999px;
+  background: #70101e;
+  padding: 0.6rem 1.2rem;
+  color: #fbeed3;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 200ms;
+}
+.sv-card-btn:hover {
+  background: #86182a;
+}
+.sv-card-btn:active {
+  transform: scale(0.97);
+}
+.sv-card-arrow {
+  width: 1.35em;
+  height: 1.35em;
+}
+
+@media (min-width: 960px) {
+  .sv-visit-stage {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1050 / 376;
+  }
+  .sv-visit-photo {
+    grid-area: auto;
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    object-position: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sv-visit-title-wrap {
+    grid-area: auto;
+    position: absolute;
+    left: 4.1%;
+    top: 12%;
+    width: 46%;
+    padding: 0;
+  }
+  .sv-visit-title {
+    text-shadow: 0 2px 22px rgb(24 8 4 / 0.5);
+    font-size: 4.95cqw;
+    line-height: 1.1;
+  }
+  .sv-visit-swash {
+    width: 10.6cqw;
+    margin-top: 1.5cqw;
+  }
+  .sv-card {
+    grid-area: auto;
+    position: absolute;
+    left: 72.8%;
+    top: 14.1%;
+    width: 24.7%;
+    height: 74.7%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 1.9cqw;
+    padding: 2.4cqw 2.4cqw 2.9cqw;
+  }
+  .sv-card-title {
+    font-size: 3.8cqw;
+  }
+  .sv-card-swash {
+    width: 5.6cqw;
+    margin-top: 1cqw;
+  }
+  .sv-card-text {
+    margin-top: 2.4cqw;
+    font-size: max(0.9rem, 1.72cqw);
+  }
+  .sv-card-btn {
+    margin-top: auto;
+    min-height: 0;
+    padding: 1.1cqw 1cqw;
+    font-size: max(0.66rem, 1.05cqw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-reveal,
+  .sv-rise {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

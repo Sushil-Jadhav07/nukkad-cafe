@@ -1,0 +1,599 @@
+/* The Order Window customiser. Colours are the site's theme tokens; the pale group colours are the approved
+   layout's blue, gold, olive and pink. */
+
+.ow {
+  /* The window picture sits on this ivory, so its square never shows. */
+  --ow-ivory: #fbeeda;
+  --ow-serif: 'Didot', 'Bodoni MT', 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --ow-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--ow-ivory);
+  color: var(--color-burgundy);
+  padding: 88px 20px 64px;
+  position: relative;
+}
+/* The strap the recipe card hangs from (Lanyard.jsx): a strip above the window, under the card. */
+.ow-lanyard {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  max-width: none;
+  pointer-events: none;
+}
+.ow-receipt[data-hanging] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  will-change: transform;
+}
+.ow-receipt[data-hanging] .ow-prepare {
+  cursor: pointer;
+}
+.ow-receipt[data-dragging] {
+  cursor: grabbing;
+}
+.ow-wrap {
+  max-width: 1560px;
+  margin-inline: auto;
+}
+.ow-grid {
+  display: grid;
+  gap: 40px;
+}
+
+/* ---------- words ---------- */
+.ow-title {
+  margin: 0;
+  font-family: var(--ow-serif);
+  font-size: clamp(2.9rem, 11vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-burgundy);
+}
+.ow-caption {
+  margin: 28px 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+.ow-caption b {
+  display: block;
+  font-weight: 700;
+  animation: ow-in 320ms var(--ow-out) both;
+}
+.ow-rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: var(--color-burgundy);
+}
+
+/* ---------- window ---------- */
+.ow-centre {
+  min-width: 0;
+}
+.ow-stage {
+  position: relative;
+  container: ow / inline-size;
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+.ow-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.ow-master {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.ow-aperture {
+  position: absolute;
+  overflow: hidden;
+}
+.ow-cup {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  filter: drop-shadow(0 0.7cqw 0.5cqw rgb(22 4 4 / 0.42));
+}
+.ow-contact {
+  position: absolute;
+  left: 50%;
+  height: 3.6cqw;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(10 2 2 / 0.6), rgb(10 2 2 / 0.32) 55%, transparent);
+  filter: blur(1.5px);
+}
+.ow-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  /* Opaque backing, so no transparent gap can ever show the cup behind the slats. */
+  background: #650f21;
+  transform: translateY(-102%);
+}
+.ow-shutter img {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+}
+.ow-packaging {
+  width: min(100%, 760px);
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-walnut);
+}
+
+/* ---------- receipt ---------- */
+.ow-receipt {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 360px);
+  margin: 20px auto 0;
+  padding-top: 24px;
+  filter: drop-shadow(0 14px 16px rgb(45 18 23 / 0.28));
+  --ow-title-size: 1.6rem;
+  --ow-row-size: 0.95rem;
+  color: var(--color-burgundy-deep);
+}
+.ow-clip {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 44px;
+  transform: translateX(-50%);
+}
+.ow-paper {
+  padding: 40px 18px 26px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 30%),
+    #f7ead0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95.833% 100%, 91.667% calc(100% - 9px), 87.5% 100%, 83.333% calc(100% - 9px), 79.167% 100%, 75% calc(100% - 9px), 70.833% 100%, 66.667% calc(100% - 9px), 62.5% 100%, 58.333% calc(100% - 9px), 54.167% 100%, 50% calc(100% - 9px), 45.833% 100%, 41.667% calc(100% - 9px), 37.5% 100%, 33.333% calc(100% - 9px), 29.167% 100%, 25% calc(100% - 9px), 20.833% 100%, 16.667% calc(100% - 9px), 12.5% 100%, 8.333% calc(100% - 9px), 4.167% 100%, 0 calc(100% - 9px));
+  padding-bottom: 30px;
+}
+.ow-receipt-body {
+  animation: ow-in 300ms var(--ow-out) both;
+}
+.ow-receipt-name {
+  margin: 0;
+  font-family: var(--ow-serif);
+  font-size: var(--ow-title-size);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--color-burgundy);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ow-receipt-kicker {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(75 32 37 / 0.35);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ow-rows {
+  margin: 4px 0 0;
+}
+.ow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgb(75 32 37 / 0.14);
+  font-size: var(--ow-row-size);
+}
+.ow-row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ow-row dt svg {
+  flex: none;
+  opacity: 0.8;
+}
+.ow-row dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+}
+.ow-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(75 32 37 / 0.35);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ow-total strong {
+  font-family: var(--ow-serif);
+  font-size: calc(var(--ow-title-size) * 1.15);
+  letter-spacing: 0;
+  color: var(--color-burgundy);
+}
+.ow-receipt-note {
+  margin: 2px 0 14px;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-align: right;
+}
+.ow-prepare {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  background: var(--color-burgundy);
+  padding: 0.55rem 0.75rem;
+  color: var(--color-cream);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    transform 160ms var(--ow-out),
+    background-color 200ms,
+    opacity 200ms;
+}
+.ow-prepare:hover:not(:disabled) {
+  background: #6a2c33;
+}
+.ow-prepare:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.ow-prepare:disabled {
+  opacity: 0.55;
+}
+.ow-receipt-fine {
+  margin: 10px 0 0;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Wide enough: the receipt overlaps the window's left edge, outside the aperture, above the shutter. */
+@container ow (min-width: 520px) {
+  .ow-receipt {
+    position: absolute;
+    top: 17.5%;
+    left: -9%;
+    width: 35%;
+    margin: 0;
+    padding-top: 3.4cqw;
+    --ow-title-size: clamp(1.05rem, 3.3cqw, 2rem);
+    --ow-row-size: clamp(0.76rem, 1.8cqw, 0.95rem);
+  }
+  .ow-clip {
+    width: 6.6cqw;
+    min-width: 34px;
+  }
+  .ow-paper {
+    padding: 5.4cqw 2.4cqw 3.6cqw;
+  }
+  .ow-row {
+    padding: 0.8cqw 0;
+  }
+  .ow-prepare {
+    min-height: 0;
+    padding: 1.5cqw 1cqw;
+    font-size: clamp(0.62rem, 1.55cqw, 0.8rem);
+    letter-spacing: 0.06em;
+  }
+  .ow-receipt-fine {
+    font-size: clamp(0.58rem, 1.3cqw, 0.7rem);
+  }
+}
+
+/* Below the desktop layout the page has only a small margin, so the receipt may overhang the window less. */
+@media (max-width: 1023px) {
+  @container ow (min-width: 520px) {
+    .ow-receipt {
+      left: max(-9%, -24px);
+    }
+  }
+}
+
+/* ---------- option groups ---------- */
+.ow-controls {
+  min-width: 0;
+}
+.ow-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ow-group {
+  --hue: #c9d9e1;
+  --hue-text: var(--color-ink);
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.ow-group-temperature { --hue: #c8d8e0; }
+.ow-group-size { --hue: #f4d9a2; }
+.ow-group-milk { --hue: #626d3a; --hue-text: var(--color-cream); }
+.ow-group-sweetness { --hue: #ecd9b9; }
+.ow-group-foam { --hue: #d4e1e7; }
+.ow-group-finish { --hue: #efc8c6; }
+.ow-group-head {
+  display: grid;
+  width: 100%;
+  min-height: 76px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  border-radius: 14px;
+  background: var(--hue);
+  padding: 12px 20px;
+  color: var(--hue-text);
+  text-align: left;
+  transition: border-radius 200ms var(--ow-out), filter 200ms;
+}
+.ow-group-head:hover {
+  filter: brightness(0.97);
+}
+.ow-group[data-open] .ow-group-head {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.ow-group-icon {
+  display: grid;
+  width: 36px;
+  place-items: center;
+}
+.ow-group-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.ow-group-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ow-group-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ow-chevron {
+  transition: transform 260ms var(--ow-out);
+}
+.ow-group[data-open] .ow-chevron {
+  transform: rotate(180deg);
+}
+.ow-group-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  border-radius: 0 0 14px 14px;
+  background: var(--color-paper);
+  transition: grid-template-rows 260ms var(--ow-out);
+}
+.ow-group[data-open] .ow-group-panel {
+  grid-template-rows: 1fr;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, var(--color-burgundy));
+  clip-path: inset(0 round 0 0 14px 14px);
+}
+.ow-group-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.ow-group[data-open] .ow-group-inner {
+  padding: 6px 8px 8px;
+}
+.ow-choice {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 14px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 1.05rem;
+  transition: background-color 160ms;
+}
+.ow-choice:hover:not(.ow-choice-off) {
+  background: color-mix(in srgb, var(--hue) 28%, transparent);
+}
+.ow-choice:has(input:checked) {
+  background: color-mix(in srgb, var(--hue) 40%, var(--color-paper));
+  font-weight: 800;
+}
+.ow-choice:has(input:focus-visible) {
+  outline: 3px solid #e8762f;
+  outline-offset: 2px;
+}
+.ow-choice-off {
+  opacity: 0.45;
+}
+.ow-radio {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  place-items: center;
+  border: 2px solid var(--color-burgundy);
+  border-radius: 50%;
+}
+.ow-radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+  transform: scale(0);
+  transition: transform 160ms var(--ow-out);
+}
+.ow-choice:has(input:checked) .ow-radio::after {
+  transform: scale(1);
+}
+.ow-choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ow-choice-extra {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ow-group-note,
+.ow-plain {
+  margin: 4px 12px 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.ow-plain {
+  margin: 4px 0 0;
+}
+.ow-group[data-open] .ow-group-note {
+  margin-top: 8px;
+}
+
+/* ---------- coffee tabs ---------- */
+.ow-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  min-width: 0;
+  margin: 48px 0 0;
+  border: 0;
+  padding: 0;
+}
+.ow-tab {
+  position: relative;
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px 20px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transition: opacity 160ms;
+}
+.ow-tab:hover {
+  opacity: 0.75;
+}
+.ow-tab:has(input:focus-visible) {
+  outline: 3px solid #e8762f;
+  outline-offset: -3px;
+  border-radius: 6px;
+}
+.ow-tab-name {
+  overflow-wrap: anywhere;
+}
+.ow-tab-line {
+  position: absolute;
+  right: 12%;
+  bottom: 6px;
+  left: 12%;
+  height: 3px;
+  background: var(--color-burgundy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ow-out);
+}
+.ow-tab:has(input:checked) .ow-tab-line {
+  transform: scaleX(1);
+}
+.ow-status {
+  min-height: 1.5rem;
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+@media (min-width: 560px) {
+  .ow {
+    padding-inline: 32px;
+  }
+  .ow-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .ow-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ow-tab {
+    font-size: clamp(0.7rem, 0.95vw, 0.92rem);
+  }
+  .ow-tab + .ow-tab::before {
+    content: '';
+    position: absolute;
+    top: 26%;
+    bottom: 30%;
+    left: 0;
+    width: 1px;
+    background: rgb(75 32 37 / 0.4);
+  }
+}
+@media (min-width: 1024px) {
+  .ow {
+    padding: 96px 40px 56px;
+  }
+  .ow-grid {
+    grid-template-columns: 25fr 48fr 27fr;
+    align-items: center;
+    gap: clamp(24px, 3.2vw, 64px);
+  }
+  .ow-title {
+    font-size: clamp(3.2rem, 5.7vw, 7.2rem);
+    text-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ow-caption b,
+  .ow-receipt-body {
+    animation: none;
+  }
+  .ow-chevron,
+  .ow-group-panel,
+  .ow-group-head,
+  .ow-tab-line,
+  .ow-radio::after {
+    transition: none;
+  }
+}
+
+@keyframes ow-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

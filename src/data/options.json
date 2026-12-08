@@ -1,0 +1,69 @@
+{
+  "milks": [
+    {
+      "id": "dairy",
+      "extra": 0,
+      "color": "#F7EACD"
+    },
+    {
+      "id": "oat",
+      "extra": 30,
+      "color": "#E8D5B1"
+    },
+    {
+      "id": "almond",
+      "extra": 40,
+      "color": "#EFE0C2"
+    }
+  ],
+  "sweetness": [
+    "none",
+    "light",
+    "regular"
+  ],
+  "foam": [
+    {
+      "id": "none",
+      "extra": 0
+    },
+    {
+      "id": "cold-foam",
+      "extra": 30,
+      "temperature": "iced"
+    },
+    {
+      "id": "milk-foam",
+      "extra": 0,
+      "temperature": "hot"
+    }
+  ],
+  "finish": [
+    {
+      "id": "none",
+      "extra": 0
+    },
+    {
+      "id": "caramel-drizzle",
+      "extra": 20
+    },
+    {
+      "id": "chocolate-drizzle",
+      "extra": 20
+    },
+    {
+      "id": "cocoa-dust",
+      "extra": 10
+    }
+  ],
+  "syrups": [
+    "none",
+    "vanilla",
+    "caramel",
+    "chocolate"
+  ],
+  "pricingRule": "Base recipe includes its default syrup. Milk/size/foam/finish extras added once. No invented tax or delivery fee.",
+  "quantity": {
+    "min": 1,
+    "max": 9
+  }
+}

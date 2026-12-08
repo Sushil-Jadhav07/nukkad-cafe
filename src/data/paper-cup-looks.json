@@ -1,0 +1,38 @@
+{
+  "espresso": {
+    "word": "Gully",
+    "colour": "#4b2025",
+    "ink": "#fbf0dc",
+    "note": "Short, dark and direct."
+  },
+  "americano": {
+    "word": "Black",
+    "colour": "#e8c39a",
+    "ink": "#4b2025",
+    "note": "Long, clean, no milk."
+  },
+  "flat-white": {
+    "word": "White",
+    "colour": "#a8440f",
+    "ink": "#fff6e8",
+    "note": "Silky milk, thin foam."
+  },
+  "vanilla-latte": {
+    "word": "Vanilla",
+    "colour": "#c98a6d",
+    "ink": "#2a0f12",
+    "note": "Soft and sweet over ice."
+  },
+  "caramel-latte": {
+    "word": "Chowk",
+    "colour": "#6e2f10",
+    "ink": "#ffe6bf",
+    "note": "Caramel through cold milk."
+  },
+  "mocha": {
+    "word": "Mocha",
+    "colour": "#2a1216",
+    "ink": "#f6d3b0",
+    "note": "Chocolate after dark."
+  }
+}

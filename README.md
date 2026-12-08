@@ -149,4 +149,5 @@ Faults inside the source images, which need new footage to fix:
 - A clear cup photo appears at the handoff only when it matches the order. Other lattes and iced drinks get a paper takeaway cup.
 - With reduced motion, nothing is pinned or autoplayed. The finished glass appears and the slider still works.
 #   n u k k a d - c a f e  
+ #   n u k k a d - c a f e  
  

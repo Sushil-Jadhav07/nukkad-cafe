@@ -1,0 +1,62 @@
+{
+  "espresso": {
+    "word": "Gully",
+    "ink": "#fbf0dc",
+    "base": "#4b2025",
+    "cup": "assets/cups/espresso.webp",
+    "background": "assets/espresso/background.png",
+    "circle": "assets/espresso/circle.png",
+    "ingredients": "assets/espresso/ingredients.webp",
+    "visibleCupHeight": 0.43
+  },
+  "americano": {
+    "word": "Black",
+    "ink": "#4b2025",
+    "base": "#e8c39a",
+    "cup": "assets/cups/americano.webp",
+    "background": "assets/americano/background.png",
+    "circle": "assets/americano/circle.png",
+    "ingredients": "assets/americano/ingredients.webp",
+    "visibleCupHeight": 0.61
+  },
+  "flat-white": {
+    "word": "White",
+    "ink": "#fff6e8",
+    "base": "#a8440f",
+    "cup": "assets/cups/flat-white.webp",
+    "background": "assets/flat-white/background.png",
+    "circle": "assets/flat-white/circle.png",
+    "ingredients": "assets/flat-white/ingredients.webp",
+    "visibleCupHeight": 0.61
+  },
+  "vanilla-latte": {
+    "word": "Vanilla",
+    "ink": "#2a0f12",
+    "base": "#c98a6d",
+    "cup": "assets/cups/iced-vanilla.webp",
+    "background": "assets/vanilla-latte/background.png",
+    "circle": "assets/vanilla-latte/circle.png",
+    "ingredients": "assets/vanilla-latte/ingredients.webp",
+    "visibleCupHeight": 0.61
+  },
+  "caramel-latte": {
+    "word": "Chowk",
+    "ink": "#ffe6bf",
+    "base": "#6e2f10",
+    "cup": "assets/cups/iced-caramel.webp",
+    "background": "assets/caramel-latte/background.png",
+    "circle": "assets/caramel-latte/circle.png",
+    "ingredients": "assets/caramel-latte/ingredients.webp",
+    "visibleCupHeight": 0.61
+  },
+  "mocha": {
+    "word": "Mocha",
+    "ink": "#f6d3b0",
+    "base": "#2a1216",
+    "cup": "assets/cups/mocha.webp",
+    "background": "assets/mocha/background.png",
+    "circle": "assets/mocha/circle.png",
+    "ingredients": "assets/mocha/ingredients.webp",
+    "visibleCupHeight": 0.61
+  }
+}
