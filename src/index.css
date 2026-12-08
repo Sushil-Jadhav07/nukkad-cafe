@@ -846,7 +846,7 @@
   /* Filmed preparation */
   .nk-film-media {
     position: absolute;
-    inset: 4.25rem 0 0 0;
+    inset: 0; /* the header is a floating pill now, so the film fills the whole screen */
     overflow: hidden;
     background: var(--color-burgundy-deep);
   }
